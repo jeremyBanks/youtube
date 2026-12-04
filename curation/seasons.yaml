@@ -1513,6 +1513,7 @@ videos:
     published: 2022-02-17
   - episode: '7. Dying Tomorrow, It''s a Pleasure'
     dropout: dying-tomorrow-it-s-a-pleasure
+    public: EeIDn_ojpt0
     members: a5Uamf-JeW4
     published: 2022-02-23
   - bts: We've Never Not Hot Exited
@@ -7429,6 +7430,10 @@ videos:
     dropout: pete-lisa-and-paul-roast-sam-a-lot
     members: ABFCVb2VZnk
     published: 2026-11-16
+  - episode: 505. Siobhan's First Episode And Ross and Jiavani Are There Too
+    dropout: siobhan-s-first-episode-and-ross-and-jiavani-are-there-too
+    members: 5yPSfczuB1s
+    published: 2026-11-30
 
 ---
 
@@ -7888,6 +7893,7 @@ videos:
     published: 2026-08-07
   - special: "Smartyshorts: Which Type of French Fry Is the Best?"
     dropout: smartyshorts-which-type-of-french-fry-is-the-best
+    public: DIzC9XlYPtE
     members: urFZvoIse3U
     published: 2026-08-14
   - episode: 306. You Cannot Be You Without Yourself
@@ -10902,6 +10908,10 @@ videos:
     dropout: fluent-as-the-ocean
     members: ZkpK-Ap2mAg
     published: 2026-11-18
+  - episode: 103. I Deducted The Real Chicken
+    dropout: i-deducted-the-real-chicken
+    members: 3pgc5Laoc5k
+    published: 2026-12-02
   - bts: Fluent in Your Love Language Dance Practice
     public: zP0Pbsh4X-4
     published: 2026-11-23

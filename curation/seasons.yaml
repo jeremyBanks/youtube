@@ -1523,6 +1523,7 @@ videos:
     published: 2022-02-24
   - episode: 8. Wallops at Swallop's
     dropout: wallops-at-swallop-s
+    public: Js41C1zRsss
     members: fcOzNxk2PgA
     published: 2022-03-02
   - bts: "Cool, This Is Not Going to Go According to Plan"
@@ -7024,6 +7025,10 @@ videos:
     dropout: imagine-if-i-said-that
     members: 1vDIKS0aB64
     published: 2026-11-23
+  - episode: 210. Wimpy White Boy Syndrome
+    dropout: wimpy-white-boy-syndrome
+    members: rAajS3s0JdQ
+    published: 2026-12-07
 
 ---
 
@@ -7956,6 +7961,10 @@ videos:
     dropout: the-natural-order-of-things
     members: n9h9Me2A_jo
     published: 2026-11-27
+  - special: "Smartyshorts: Holding Spots in Line"
+    dropout: smartyshorts-holding-spots-in-line
+    members: 3b3fDvSoW4E
+    published: 2026-12-04
 
 ---
 

@@ -39338,6 +39338,27 @@ scrapedAt:     2026-08-31T12:34:11.329Z
 
 ---
 
+slug:          last-looks-johnny-cupid
+collection:    very-important-people-season-4
+collections:
+- new-releases
+- very-important-people-season-4
+lastmod:       2026-12-11T00:00:00.000Z
+title:         'Last Looks: Johnny Cupid'
+seasonNumber:  4
+episodeNumber: 2
+releaseDate:   '2026-12-11'
+url:           'https://watch.dropout.tv/very-important-people/season:4/videos/last-looks-johnny-cupid'
+showTitle:     Very Important People
+showSlug:      very-important-people
+description:   Go behind the scenes with Ben Schwartz PLUS discover the inspo behind Vic's new paisley motif.
+itemId:        4327174
+collectionId:  1523681
+firstSeen:     2026-12-12T04:12:07.778Z
+scrapedAt:     2026-12-12T04:12:32.500Z
+
+---
+
 slug:          last-looks-jordache
 collection:    very-important-people-season-2
 collections:
@@ -47914,6 +47935,27 @@ upNextIds:
 - 656378
 firstSeen:     2026-08-31T02:48:00.050Z
 scrapedAt:     2026-08-31T16:15:09.657Z
+
+---
+
+slug:          oops-how-did-that-get-in-there
+collection:    smartypants-season-3
+collections:
+- new-releases
+- smartypants-season-3
+lastmod:       2026-12-12T00:00:00.000Z
+title:         Oops! How Did That Get in There?
+seasonNumber:  3
+episodeNumber: 14
+releaseDate:   '2026-12-11'
+url:           'https://watch.dropout.tv/smartypants/season:3/videos/oops-how-did-that-get-in-there'
+showTitle:     Smartypants
+showSlug:      smartypants
+description:   John coins the perfect catchphrase. Haley champions crystals. Claudio improves Renaissance art.
+itemId:        4324537
+collectionId:  1498226
+firstSeen:     2026-12-12T04:12:07.778Z
+scrapedAt:     2026-12-12T04:12:44.702Z
 
 ---
 

@@ -7719,6 +7719,14 @@ videos:
     dropout: very-important-people-season-4-trailer
     public: gOB45dCDJ3Y
     published: 2026-11-25
+  - episode: 401. Johnny Cupid
+    dropout: johnny-cupid
+    members: E-Pc7ximisQ
+    published: 2026-12-10
+  - bts: Johnny Cupid
+    dropout: last-looks-johnny-cupid
+    members: R6LB6P_YqDE
+    published: 2026-12-11
 
 ---
 
@@ -7965,6 +7973,10 @@ videos:
     dropout: smartyshorts-holding-spots-in-line
     members: 3b3fDvSoW4E
     published: 2026-12-04
+  - episode: 314. Oops! How Did That Get in There?
+    dropout: oops-how-did-that-get-in-there
+    members: FuuM9JDQcfA
+    published: 2026-12-11
 
 ---
 
@@ -11083,3 +11095,14 @@ videos:
     dropout: hundreds-of-beavers
     members: yjeMIuo_aPI
     published: 2026-09-29
+
+---
+
+# New in December 2026: only the trailer so far. No `season:` key until an
+# episode exists, so it does not count as a season.
+show: Spam Likely
+videos:
+  - trailer: Spam Likely Trailer
+    dropout: spam-likely-trailer
+    public: TQ4OJZ03xJs
+    published: 2026-12-09

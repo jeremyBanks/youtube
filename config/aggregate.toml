@@ -690,6 +690,13 @@ description = """
 ${HOURS}-hour playlist of ${EPISODES} episodes and ${EXTRAS} trailers from MP3, Dropout's music video show: outrageous music videos, ridiculous hosts, and surprise guests. ${MAYBE_MEMBERS_ONLY}
 """
 
+[PLP6psjcqCfEA]
+name = "Spam Likely (${ALL_SEASONS})"
+show = "Spam Likely"
+description = """
+${HOURS}-hour playlist of ${EPISODES} episodes and ${EXTRAS} trailers from Spam Likely, Dropout's new series: there's nothing scarier than a call from an unknown number... unless it's from us. ${MAYBE_MEMBERS_ONLY}
+"""
+
 # Selected by `quarantine:` in the curation, on a season made remotely
 # throughout or on single entries. Settled one video at a time in
 # research/quarantine-boundaries.md: on a call, or one person alone in the

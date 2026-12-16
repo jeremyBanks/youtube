@@ -18869,6 +18869,28 @@ scrapedAt:     2026-11-19T19:30:06.258Z
 
 ---
 
+slug:          dimension-20-heroless-trailer
+collection:    featured
+collections:
+- dimension-20-featured
+- dimension-20-new-releases
+- dimension-20-trailers
+- featured
+- new-releases
+lastmod:       2026-12-16T00:00:00.000Z
+title:         'Dimension 20: Heroless Trailer'
+releaseDate:   '2026-12-16'
+url:           'https://watch.dropout.tv/videos/dimension-20-heroless-trailer'
+description:   |-
+  Let the healing begin. Dimension 20: Heroless premieres January 13th, only on Dropout.
+
+  FAQ here: dropout.tv/faq/d20-heroless
+itemId:        4333370
+firstSeen:     2026-12-16T20:18:00.307Z
+scrapedAt:     2026-12-16T20:18:25.072Z
+
+---
+
 slug:          dimension-20-live-2025-battle-at-the-bowl
 collection:    dimension-20-live-complete-collection-season-2
 collections:

@@ -2808,6 +2808,22 @@ scrapedAt:     2026-08-31T18:12:13.641Z
 
 ---
 
+slug:          a-special-message-from-dropout
+collection:    new-releases
+collections:
+- dimension-20-new-releases
+- new-releases
+lastmod:       2026-12-15T00:00:00.000Z
+title:         A Special Message From Dropout
+releaseDate:   '2026-12-15'
+url:           'https://watch.dropout.tv/videos/a-special-message-from-dropout'
+description:   'From all of us here at Dropout, thanks for a great 2026 - and see you in 2027!'
+itemId:        4332723
+firstSeen:     2026-12-16T05:02:08.456Z
+scrapedAt:     2026-12-16T05:02:33.347Z
+
+---
+
 slug:          a-spill-of-pearls
 collection:    dimension-20-s-adventuring-party-season-10
 collections:
@@ -50196,6 +50212,7 @@ description:   A new season of Dimension 20 is coming soon...
 itemId:        4100427
 firstSeen:     2026-08-31T02:48:00.050Z
 scrapedAt:     2026-08-31T07:04:59.214Z
+removedBefore: 2026-12-16T05:02:08.456Z
 
 ---
 

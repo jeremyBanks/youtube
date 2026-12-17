@@ -11331,7 +11331,7 @@ entries:
   description: 'Chad finally defeats the bad guy. Wait, who IS the bad guy again?'
   note: It's over!!!
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:21.030Z
+scrapedAt:     2026-12-17T17:13:27.178Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -66525,7 +66525,7 @@ entries:
   title: The Importance of Good Henchmen
   description: Competent henchmen are the foundation for any organization
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:21.183Z
+scrapedAt:     2026-12-17T17:13:27.393Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -67130,7 +67130,7 @@ entries:
 
     For more Make Some Noise, subscribe to Dropout: https://www.dropout.tv/make-some-noise
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-15T08:39:53.048Z
+scrapedAt:     2026-12-17T17:13:19.399Z
 lastChangedAt: 2026-12-08T00:31:41.814Z
 
 ---
@@ -79560,7 +79560,7 @@ entries:
     https://www.tiktok.com/@dropoutdottv
     https://www.facebook.com/dropouttv
 firstSeen:     2026-10-13T18:18:44.634Z
-scrapedAt:     2026-12-14T02:28:32.885Z
+scrapedAt:     2026-12-17T17:13:15.753Z
 lastChangedAt: 2026-12-03T13:25:30.294Z
 
 ---
@@ -80373,7 +80373,7 @@ entries:
   title: 'G-Draft #1 - Round 3'
   description: Graham finds himself in the finals of an 8-4. Can he close the deal?
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:21.557Z
+scrapedAt:     2026-12-17T17:13:27.468Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -81845,7 +81845,7 @@ entries:
   title: Seeing Into Forever Isn't As Scary As People Say
   description: "\U0001F441\U0001F441\U0001F441 #shorts #gamechanger\n\nWatch a few full episodes of Game Changer here: https://www.youtube.com/playlist?list=PLuKg-WhduhknsLFxK4K5YDtGVJuCf51kY"
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-15T08:39:52.485Z
+scrapedAt:     2026-12-17T17:13:18.816Z
 lastChangedAt: 2026-12-09T16:19:46.387Z
 
 ---
@@ -176764,7 +176764,7 @@ entries:
 
     Sign up for the Dropout newsletter here: https://newsletter.dropout.tv
 firstSeen:     2026-12-16T20:17:25.084Z
-scrapedAt:     2026-12-16T20:17:33.973Z
+scrapedAt:     2026-12-17T17:13:15.816Z
 lastChangedAt: 2026-12-16T20:17:25.084Z
 
 ---
@@ -177369,7 +177369,7 @@ entries:
 
     #LRR #comedy #crapshot
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:21.692Z
+scrapedAt:     2026-12-17T17:13:27.552Z
 lastChangedAt: 2026-10-29T17:26:35.787Z
 
 ---
@@ -180237,7 +180237,7 @@ entries:
 
     #LRL #LoadingReadyLIVE #comedy
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:21.856Z
+scrapedAt:     2026-12-17T17:13:27.767Z
 lastChangedAt: 2026-10-29T17:26:35.787Z
 
 ---
@@ -180582,7 +180582,7 @@ entries:
     https://www.tiktok.com/@dropoutdottv
     https://www.facebook.com/dropouttv
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-15T08:39:43.992Z
+scrapedAt:     2026-12-17T17:13:15.899Z
 lastChangedAt: 2026-12-08T00:31:26.891Z
 
 ---
@@ -180655,7 +180655,7 @@ entries:
 
     Support this show (and other things!): http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:21.998Z
+scrapedAt:     2026-12-17T17:13:27.888Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -187559,7 +187559,7 @@ playlistId:    PLV_qemO0oatge3FHu-vBpueQEc3BdxL7l
 channelId:     UCwjN2uVdL9A0i3gaIHKFzuA
 title:         LRR Stream Highlights
 privacyStatus: public
-itemCount:     212
+itemCount:     213
 createdAt:     2018-06-17T23:33:54.056Z
 entries:
 - videoId: NeR3sScyttI
@@ -191666,9 +191666,33 @@ entries:
 
     Twitter: https://twitter.com/loadingreadyrun
     Discord: https://discord.gg/lrr
+- videoId: MXPXApGZTzg
+  position: 212
+  addedAt: 2026-12-13T19:11:35.000Z
+  videoPublishedAt: 2026-12-13T19:11:35.000Z
+  privacyStatus: public
+  ownerChannelId: UCwjN2uVdL9A0i3gaIHKFzuA
+  ownerChannelTitle: LoadingReadyRun
+  title: 'LRR Twitch Stream Highlights (Dec 12, 2026)'
+  description: |-
+    Twitch Streams: https://www.twitch.tv/loadingreadyrun
+    Support LRR: http://patreon.com/loadingreadyrun
+    Merch: https://store.loadingreadyrun.com/
+    Check out some of the crews home streams: http://twitch.tv/team/loadingreadyrun
+
+    Youtube Channels:
+    LRRTT: https://www.youtube.com/LRRTT
+    LRRVG: https://www.youtube.com/LRRVG
+    LRRMTG: https://www.youtube.com/LRRMTG
+    LRR Streams: https://www.youtube.com/loadingreadylive
+    GVLOG: https://www.youtube.com/GrahamStarkVlogs
+    Twitch: https://www.twitch.tv/loadingreadyrun
+
+    Twitter: https://twitter.com/loadingreadyrun
+    Discord: https://discord.gg/lrr
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-12-02T09:01:49.943Z
-lastChangedAt: 2026-12-02T09:01:45.308Z
+scrapedAt:     2026-12-17T17:13:28.533Z
+lastChangedAt: 2026-12-17T17:13:26.004Z
 
 ---
 
@@ -193072,7 +193096,7 @@ entries:
     Comedy: http://youtube.com/LoadingReadyRun
     Streams: http://youtube.com/LoadingReadyLive
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:24.393Z
+scrapedAt:     2026-12-17T17:13:28.750Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -193535,7 +193559,7 @@ entries:
   title: Season 4 Finale
   description: "from http://www.loadingreadyrun.com\r\n\r\nThis isn't quite how I remember it..."
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:24.556Z
+scrapedAt:     2026-12-17T17:13:29.004Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -193544,7 +193568,7 @@ playlistId:    PLV_qemO0oatghaLcmJv_ivd6I1f-SkaYg
 channelId:     UCwjN2uVdL9A0i3gaIHKFzuA
 title:         LRL Prerecords
 privacyStatus: public
-itemCount:     35
+itemCount:     36
 createdAt:     2019-05-27T20:11:19.265Z
 entries:
 - videoId: xgFfnuNXitY
@@ -194146,9 +194170,37 @@ entries:
     Streams: http://youtube.com/LoadingReadyLive
 
     #LRL #LoadingReadyLIVE
+- videoId: bUT77TqpZWE
+  position: 35
+  addedAt: 2026-12-03T17:35:05.000Z
+  videoPublishedAt: 2026-12-02T17:00:34.000Z
+  privacyStatus: public
+  ownerChannelId: UCwjN2uVdL9A0i3gaIHKFzuA
+  ownerChannelTitle: LoadingReadyRun
+  title: Gymnastics Mystery Course
+  description: |-
+    LRR Crew tries out gymnastics in a mystery course!
+    Thanks to Matt and everyone at Vic City Gymnastics
+
+    Aired on LoadingReadyLIVE Ep128 - Nov 28th, 2026
+    Full episode can be found here: https://www.youtube.com/watch?v=C526GYZq1CQ
+
+    Support LRR: http://patreon.com/loadingreadyrun
+    Merch: https://store.loadingreadyrun.com
+    Discord: https://discord.gg/lrr
+    Twitch: https://www.twitch.tv/loadingreadyrun
+
+    Check out our other channels!
+    Video Games: http://youtube.com/LRRVG
+    Tabletop: http://youtube.com/LRRTT
+    Magic the Gathering: http://youtube.com/LRRMTG
+    Comedy: http://youtube.com/LoadingReadyRun
+    Streams: http://youtube.com/LoadingReadyLive
+
+    #LRL #LoadingReadyLIVE
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-12-02T09:01:50.048Z
-lastChangedAt: 2026-10-15T15:36:00.083Z
+scrapedAt:     2026-12-17T17:13:29.220Z
+lastChangedAt: 2026-12-17T17:13:26.004Z
 
 ---
 
@@ -195771,7 +195823,7 @@ entries:
     This week our Panalysts debate which fate is worse -- being part of the DC cinematic universe, or having a really itchy groin. 
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:25.108Z
+scrapedAt:     2026-12-17T17:13:29.323Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -196294,7 +196346,7 @@ entries:
 
     So, you want to be a rap superstar? And live large? A big house, 5 cars, you're in charge.
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:25.412Z
+scrapedAt:     2026-12-17T17:13:29.541Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -197355,7 +197407,7 @@ entries:
     This week on the Panalysts, our experts solve two very pressing questions. Is a hovercraft you can't drive better than a crap car you can drive? Also what is the best Christmas gift, in aggregate? 
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:25.708Z
+scrapedAt:     2026-12-17T17:13:29.808Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -197423,7 +197475,7 @@ entries:
   title: 'G-Draft #5B - Round 2'
   description: 'Okay, THIS time Graham can get past Round 2. Right?'
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:25.785Z
+scrapedAt:     2026-12-17T17:13:29.921Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -197743,7 +197795,7 @@ entries:
 
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:25.905Z
+scrapedAt:     2026-12-17T17:13:29.982Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -198275,7 +198327,7 @@ entries:
     Our fabulous Players, Game Manager, and Producer gather together to discuss and answer questions about the Queer as Hell campaign.
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:26.146Z
+scrapedAt:     2026-12-17T17:13:30.054Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -198692,7 +198744,7 @@ entries:
   title: Kathleen Commercial - Persona5
   description: A "Kathleen Commercial" Kickstarter reward for Ricky.
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:26.267Z
+scrapedAt:     2026-12-17T17:13:30.169Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -201579,7 +201631,7 @@ entries:
 
     #LRR #comedy #crapshot
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:27.080Z
+scrapedAt:     2026-12-17T17:13:30.270Z
 lastChangedAt: 2026-09-14T17:43:20.208Z
 
 ---
@@ -202014,7 +202066,7 @@ entries:
 
     CheckPoint MUG! http://store.loadingreadyrun.com/products/checkpoint-mug
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:27.253Z
+scrapedAt:     2026-12-17T17:13:30.436Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -202404,7 +202456,7 @@ entries:
     Comedy: http://youtube.com/LoadingReadyRun
     Streams: http://youtube.com/LoadingReadyLive
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-12-02T09:01:50.942Z
+scrapedAt:     2026-12-17T17:13:30.529Z
 lastChangedAt: 2026-12-02T09:01:45.308Z
 
 ---
@@ -202578,7 +202630,7 @@ playlistId:    PLV_qemO0oathThEXHiHzbdS3kPqTtjdkm
 channelId:     UCwjN2uVdL9A0i3gaIHKFzuA
 title:         Good Morning Moonbase
 privacyStatus: public
-itemCount:     46
+itemCount:     48
 createdAt:     2025-08-15T18:28:05.263Z
 entries:
 - videoId: cWszaxdtOZY
@@ -203708,9 +203760,57 @@ entries:
     Streams: http://youtube.com/LoadingReadyLive
 
     #LRRStreams #GoodMorningMoonbase
+- videoId: HnMTY-Vzy3I
+  position: 46
+  addedAt: 2026-12-05T17:10:39.000Z
+  videoPublishedAt: 2026-12-05T17:10:39.000Z
+  privacyStatus: public
+  ownerChannelId: UCwjN2uVdL9A0i3gaIHKFzuA
+  ownerChannelTitle: LoadingReadyRun
+  title: Christmas Time is Here || Good Morning Moonbase Ep46
+  description: |-
+    Broadcast 2026-12-01
+
+    Support LRR: http://patreon.com/loadingreadyrun
+    Merch: https://store.loadingreadyrun.com
+    Discord: https://discord.gg/lrr
+    Twitch: https://www.twitch.tv/loadingreadyrun
+
+    Check out our other channels!
+    Video Games: http://youtube.com/LRRVG
+    Tabletop: http://youtube.com/LRRTT
+    Magic the Gathering: http://youtube.com/LRRMTG
+    Comedy: http://youtube.com/LoadingReadyRun
+    Streams: http://youtube.com/LoadingReadyLive
+
+    #LRRStreams #GoodMorningMoonbase
+- videoId: t5SwlSIN11k
+  position: 47
+  addedAt: 2026-12-12T17:38:02.000Z
+  videoPublishedAt: 2026-12-12T17:38:02.000Z
+  privacyStatus: public
+  ownerChannelId: UCwjN2uVdL9A0i3gaIHKFzuA
+  ownerChannelTitle: LoadingReadyRun
+  title: Christmas Cryptids || Good Morning Moonbase Ep47
+  description: |-
+    Broadcast 2026-12-08
+
+    Support LRR: http://patreon.com/loadingreadyrun
+    Merch: https://store.loadingreadyrun.com
+    Discord: https://discord.gg/lrr
+    Twitch: https://www.twitch.tv/loadingreadyrun
+
+    Check out our other channels!
+    Video Games: http://youtube.com/LRRVG
+    Tabletop: http://youtube.com/LRRTT
+    Magic the Gathering: http://youtube.com/LRRMTG
+    Comedy: http://youtube.com/LoadingReadyRun
+    Streams: http://youtube.com/LoadingReadyLive
+
+    #LRRStreams #GoodMorningMoonbase
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-12-02T09:01:51.235Z
-lastChangedAt: 2026-12-02T09:01:45.308Z
+scrapedAt:     2026-12-17T17:13:30.721Z
+lastChangedAt: 2026-12-17T17:13:26.004Z
 
 ---
 
@@ -203722,7 +203822,7 @@ itemCount:     0
 createdAt:     2019-01-31T17:34:41.532Z
 entries:       []
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:27.691Z
+scrapedAt:     2026-12-17T17:13:30.761Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -207657,7 +207757,7 @@ entries:
   title: 'G-Draft #6 - Round 3'
   description: In the finals! See if Graham can take down the finals.
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:28.967Z
+scrapedAt:     2026-12-17T17:13:30.897Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -208127,7 +208227,7 @@ entries:
     Santa's first choices were probably busy, so he called Graham.
     Available on Bandcamp: http://loadingreadyrun.bandcamp.com/track/santa-and-me
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:29.171Z
+scrapedAt:     2026-12-17T17:13:31.010Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -210872,7 +210972,7 @@ entries:
     It's taken a long time to get here—glad we didn't waste it.
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:29.807Z
+scrapedAt:     2026-12-17T17:13:31.292Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -211132,7 +211232,7 @@ entries:
 
     Support Magnum Rewatch (and other things!): http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:29.932Z
+scrapedAt:     2026-12-17T17:13:31.400Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -211324,7 +211424,7 @@ entries:
 
     #LRL #LoadingReadyLIVE #GibbAnswers
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:30.042Z
+scrapedAt:     2026-12-17T17:13:31.471Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -211638,7 +211738,7 @@ entries:
 
     For our Season 3 finale we present an epic showdown with more fan-service than we're probably allowed.
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:30.196Z
+scrapedAt:     2026-12-17T17:13:31.601Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -216042,7 +216142,7 @@ entries:
 
     #DiceFriends #Alabaster Kingdom #D&D
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:30.465Z
+scrapedAt:     2026-12-17T17:13:31.672Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -216777,7 +216877,7 @@ entries:
     18:14 New Me - https://www.youtube.com/watch?v=a7iHCvLXYfw
     19:21 The Crossing - https://www.youtube.com/watch?v=1GpqqVPJUvY
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:30.571Z
+scrapedAt:     2026-12-17T17:13:31.781Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -218497,7 +218597,7 @@ entries:
     LoadingReadyRun
     http://www.loadingreadyrun.com
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:30.762Z
+scrapedAt:     2026-12-17T17:13:31.887Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -224828,7 +224928,7 @@ entries:
     1:29:38 Subs and Bits
     1:34:17 Stinger
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-12-02T09:01:54.137Z
+scrapedAt:     2026-12-17T17:13:32.250Z
 lastChangedAt: 2026-12-02T09:01:45.308Z
 
 ---
@@ -227309,7 +227409,7 @@ entries:
   title: 'G-Draft: Modern Masters Forcing Storm - Round 1'
   description: '3 Grapeshots, 2 Warrens, 2 Manamorphose... Let''s do this.'
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:31.477Z
+scrapedAt:     2026-12-17T17:13:32.323Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -227910,7 +228010,7 @@ entries:
   title: 'Friday Nights: Hero''s Path - The Mastery'
   description: Kathleen seeks advice from the oracle before stepping onto the last step of the Hero's Path. She allies with Graham and Cameron to take down Xenagos.
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:31.664Z
+scrapedAt:     2026-12-17T17:13:32.475Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -229027,7 +229127,7 @@ entries:
 
     #LRR #qwerpline #comedy
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:32.132Z
+scrapedAt:     2026-12-17T17:13:32.667Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -231287,7 +231387,7 @@ entries:
   title: The Rogers Disaster || Crapshots Ep700
   description: 'Support LRR: http://Patreon.com/loadingreadyrun'
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:32.856Z
+scrapedAt:     2026-12-17T17:13:32.934Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -231598,7 +231698,7 @@ entries:
     A special edition of askLRR recorded for Pax Online 2020. 
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:32.955Z
+scrapedAt:     2026-12-17T17:13:33.011Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -236951,7 +237051,7 @@ entries:
 
     All the sketches from Season 11 will be posted HERE, on YouTube!
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:33.304Z
+scrapedAt:     2026-12-17T17:13:33.144Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -237037,7 +237137,7 @@ entries:
     Down and around PAX South 2017, featuring NXT TakeOver, PAX cosplay, the Royal Rumble, and Graham getting very ill. 
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:33.406Z
+scrapedAt:     2026-12-17T17:13:33.239Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -238287,7 +238387,7 @@ itemCount:     0
 createdAt:     2019-01-31T17:34:43.311Z
 entries:       []
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:33.813Z
+scrapedAt:     2026-12-17T17:13:33.284Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -241452,7 +241552,7 @@ entries:
     Comedy: http://youtube.com/LoadingReadyRun
     Streams: http://youtube.com/LoadingReadyLive
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:34.803Z
+scrapedAt:     2026-12-17T17:13:33.395Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -241881,7 +241981,7 @@ entries:
     Cleanup in aisle nine. 
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:34.918Z
+scrapedAt:     2026-12-17T17:13:33.487Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -241967,7 +242067,7 @@ entries:
     Brought to you by MagicFest. Come meet some of the crew at MagicFest Vegas: https://www.cfbevents.com/mtgvegas
     Support LRR: http://Patreon.com/loadingreadyrun
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:35.003Z
+scrapedAt:     2026-12-17T17:13:33.564Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -242040,7 +242140,7 @@ entries:
 
     #LRR #comedy
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:35.092Z
+scrapedAt:     2026-12-17T17:13:33.669Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -245111,7 +245211,7 @@ entries:
     Comedy: http://youtube.com/LoadingReadyRun
     Streams: http://youtube.com/LoadingReadyLive
 firstSeen:     2026-09-01T17:50:11.688Z
-scrapedAt:     2026-11-20T19:06:35.494Z
+scrapedAt:     2026-12-17T17:13:33.988Z
 lastChangedAt: 2026-09-01T17:50:11.688Z
 
 ---
@@ -247518,7 +247618,7 @@ entries:
     https://www.tiktok.com/@dropoutdottv
     https://www.facebook.com/dropouttv
 firstSeen:     2026-09-15T19:12:41.550Z
-scrapedAt:     2026-12-16T20:17:27.510Z
+scrapedAt:     2026-12-17T17:13:15.983Z
 lastChangedAt: 2026-12-15T08:39:41.861Z
 
 ---
@@ -247972,7 +248072,7 @@ entries:
 
     Welcome to Dimension 20, Dropout.tv's anthology actualplay show! Enjoy watching every campaign, every behind-the-scenes, every one-shot, and every talkback, only on Dropout: https://dimension20.dropout.tv/
 firstSeen:     2026-10-28T01:41:36.560Z
-scrapedAt:     2026-12-16T20:17:34.965Z
+scrapedAt:     2026-12-17T17:13:16.678Z
 lastChangedAt: 2026-12-16T20:17:33.974Z
 
 ---
@@ -250077,7 +250177,7 @@ entries:
 
     Welcome to Very Important People - the show about the most interesting voices in society. To watch full episodes, just sign up for Dropout! It's only $6/month, and you get tons of exclusive shows like Game Changer, Dimension 20, Make Some Noise, Dirty Laundry, Breaking News, Um Actually, and more! https://veryimportantpeople.dropout.tv
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-16T20:17:45.034Z
+scrapedAt:     2026-12-17T17:13:20.799Z
 lastChangedAt: 2026-12-15T08:39:53.548Z
 
 ---
@@ -253184,7 +253284,7 @@ entries:
   title: 'FANTASY HIGH: D&D Meets High School [Official Trailer]'
   description: "Support Dimension 20 by signing up for Dropout.tv: https://dimension20.dropout.tv, where you can get EVERY season, EVERY behind-the-scenes feature, and EVERY Adventuring Party talkback! It's only $5 a month! That's like 17 cents a day!\n\nBrennan Lee Mulligan is your game master in FANTASY HIGH, the first season in the DIMENSION 20 roleplaying anthology! Your CH cast favorites return to take on the Aguefort Adventuring Academy. Watch full episodes on DROPOUT.TV now.\n\nFOLLOW THE CAST:\nALLY:\_http://www.twitter.com/lilbeardsley\nGRANT:\_http://www.twitter.com/grantob\nKATIE:\_http://www.twitter.com/katiemarovitch\nTRAPP:\_http://www.twitter.com/mikewtrapp\nRAPH:\_http://www.twitter.com/chestangraphael\nREKHA:\_http://www.twitter.com/rekhalshankar\nBRENNAN: https://twitter.com/brennanlm\nSAM:\_http://www.twitter.com/samreich\n\nSee more\_http://www.collegehumor.com\nLIKE us on:\_http://www.facebook.com/collegehumor\nFOLLOW us on:\_http://www.twitter.com/collegehumor\nFOLLOW us on:\_http://www.collegehumor.tumblr.com\n\nD20 is a series from CollegeHumor and DROPOUT.TV, created and DM'd by Brennan Lee Mulligan.  It includes includes Fantasy High, Escape from the Bloodkeep and The Unsleeping City.\n\n#collegehumor\n#dropout\n#BrennanLeeMulligan\n#dnd"
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-16T20:17:35.107Z
+scrapedAt:     2026-12-17T17:13:16.818Z
 lastChangedAt: 2026-12-16T20:17:33.974Z
 
 ---
@@ -260266,8 +260366,20 @@ entries:
     Watch the full episode on Dropout: https://www.dropout.tv/videos/tiny-celebrity
 
     Welcome to Crowd Control, Dropout's new show all about making people laugh through the magic of crowd work. No pre-written material is allowed - comedians have to use the audience for the material. Watch full episodes on Dropout, along with other exclusive series like Game Changer and Make Some Noise: https://signup.dropout.tv
-- videoId: GDTW96NYjM0
+- videoId: oufk_ln8leU
   position: 11
+  addedAt: 2026-01-06T00:50:13.000Z
+  videoPublishedAt: 2025-09-18T16:45:03.000Z
+  privacyStatus: public
+  ownerChannelId: UCugSSTPFKUPjFF1hMk6fFlA
+  ownerChannelTitle: Crowd Control
+  title: "Who is the \"Big Baby\"? \U0001F476"
+  description: |-
+    NOT "adult baby stuff" (whatever that means)#shorts #bts #crowdwork 
+
+    Welcome to Crowd Control, Dropout's new show all about making people laugh through the magic of crowd work. No pre-written material is allowed - comedians have to use the audience for the material. Watch full episodes on Dropout, along with other exclusive series like Game Changer and Make Some Noise: https://signup.dropout.tv
+- videoId: GDTW96NYjM0
+  position: 12
   addedAt: 2026-01-06T00:50:13.000Z
   videoPublishedAt: 2025-10-13T16:45:01.000Z
   privacyStatus: public
@@ -260278,18 +260390,6 @@ entries:
     That's simply too many apples #shorts #standup #crowdwork 
 
     Watch the full episode on Dropout: https://watch.dropout.tv/videos/this-bush-loves-bush
-
-    Welcome to Crowd Control, Dropout's new show all about making people laugh through the magic of crowd work. No pre-written material is allowed - comedians have to use the audience for the material. Watch full episodes on Dropout, along with other exclusive series like Game Changer and Make Some Noise: https://signup.dropout.tv
-- videoId: oufk_ln8leU
-  position: 12
-  addedAt: 2026-01-06T00:50:13.000Z
-  videoPublishedAt: 2025-09-18T16:45:03.000Z
-  privacyStatus: public
-  ownerChannelId: UCugSSTPFKUPjFF1hMk6fFlA
-  ownerChannelTitle: Crowd Control
-  title: "Who is the \"Big Baby\"? \U0001F476"
-  description: |-
-    NOT "adult baby stuff" (whatever that means)#shorts #bts #crowdwork 
 
     Welcome to Crowd Control, Dropout's new show all about making people laugh through the magic of crowd work. No pre-written material is allowed - comedians have to use the audience for the material. Watch full episodes on Dropout, along with other exclusive series like Game Changer and Make Some Noise: https://signup.dropout.tv
 - videoId: EFk4KfvEGIs
@@ -260307,8 +260407,8 @@ entries:
 
     Welcome to Crowd Control, Dropout's new show all about making people laugh through the magic of crowd work. No pre-written material is allowed - comedians have to use the audience for the material. Watch full episodes on Dropout, along with other exclusive series like Game Changer and Make Some Noise: https://signup.dropout.tv
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-15T08:39:59.040Z
-lastChangedAt: 2026-12-08T00:31:48.560Z
+scrapedAt:     2026-12-17T17:13:24.762Z
+lastChangedAt: 2026-12-17T17:13:24.133Z
 
 ---
 
@@ -383953,7 +384053,7 @@ entries:
     https://www.tiktok.com/@dropoutdottv
     https://www.facebook.com/dropouttv
 firstSeen:     2026-09-01T02:16:30.837Z
-scrapedAt:     2026-12-12T04:11:43.247Z
+scrapedAt:     2026-12-17T17:13:16.118Z
 lastChangedAt: 2026-11-25T20:28:26.124Z
 
 ---

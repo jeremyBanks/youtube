@@ -542,6 +542,16 @@ ${HOURS}-hour playlist of ${EPISODES} episodes and ${EXTRAS} extras (talkbacks, 
 ${D20_PLUG}
 """
 
+[todo-dimension-20-heroless]
+name = "Dimension 20: Heroless (${ALL_SEASONS})"
+show = "Dimension 20"
+season = "Heroless"
+description = """
+${HOURS}-hour playlist of ${EPISODES} episodes and ${EXTRAS} extras (talkbacks, trailers, behind-the-scenes videos, and interviews) from Heroless, a campaign from Dimension 20. ${MAYBE_MEMBERS_ONLY}
+
+${D20_PLUG}
+"""
+
 [PLJglfAswkpTY]
 name = "Fatal Decision (${ALL_SEASONS})"
 show = "Fatal Decision"

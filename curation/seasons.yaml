@@ -1533,6 +1533,7 @@ videos:
     published: 2022-03-03
   - episode: 9. Baustin Skiffy Limits
     dropout: baustin-skiffy-limits
+    public: Wab5HsikqbE
     members: FaRQeh41ThQ
     published: 2022-03-09
   - bts: No Heroes
@@ -7439,6 +7440,10 @@ videos:
     dropout: siobhan-s-first-episode-and-ross-and-jiavani-are-there-too
     members: 5yPSfczuB1s
     published: 2026-11-30
+  - episode: 506. Jank, Dank, and Zank
+    dropout: jank-dank-and-zank
+    members: SVcGWeaxcx4
+    published: 2026-12-14
 
 ---
 
@@ -7721,7 +7726,8 @@ videos:
     published: 2026-11-25
   - episode: 401. Johnny Cupid
     dropout: johnny-cupid
-    members: E-Pc7ximisQ
+    members: hok1j3HyVY4
+    removed members: E-Pc7ximisQ
     published: 2026-12-10
   - bts: Johnny Cupid
     dropout: last-looks-johnny-cupid
@@ -7977,6 +7983,10 @@ videos:
     dropout: oops-how-did-that-get-in-there
     members: FuuM9JDQcfA
     published: 2026-12-11
+  - special: "Smartyshorts: Wheels or Doors"
+    dropout: smartyshorts-wheels-or-doors
+    members: nLR8WZ0kI9U
+    published: 2026-12-18
 
 ---
 
@@ -8446,6 +8456,17 @@ videos:
   - bts: Behind The Scenes of the Toylight Minis (Part 2)
     public: wz12jtPYgHQ
     published: 2026-11-09
+
+
+---
+
+show: Dimension 20
+season: Heroless
+videos:
+  - trailer: "Dimension 20: Heroless Trailer"
+    dropout: dimension-20-heroless-trailer
+    public: 1-7sHmsfgvk
+    published: 2026-12-16
 
 ---
 
@@ -9635,6 +9656,7 @@ videos:
     published: 2026-09-22
   - episode: 15. Heaven
     dropout: heaven
+    public: RB9xrr64xoc
     members: m-iUiGvonJw
     published: 2026-10-06
   - episode: 16. The Ribbon

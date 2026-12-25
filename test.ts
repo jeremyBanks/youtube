@@ -66,10 +66,12 @@ Deno.test("an aborted run flushes storage and still exits non-zero", async () =>
 import { entryFrom, mergeEntries } from "./src/bin/playlists.ts";
 import {
   canonicalCollection,
+  homeCollection,
   newArrivals,
   parseCollectionPage,
   parseEpisodePage,
   parseSitemap,
+  parseSitemapCollections,
   stripCollectionSuffix,
 } from "./src/bin/dropout.ts";
 
@@ -114,6 +116,38 @@ Deno.test("parseSitemap reads the season-qualified form the site moved to", () =
   const got = items.get("leveling-up")!.collections.join(",");
   if (got !== "adventuring-academy-season-1") {
     throw new Error(`collections: ${got}`);
+  }
+});
+
+Deno.test("a sitemap that files nothing still lists items and collections", () => {
+  const xml = `<urlset>
+<url><loc>https://watch.dropout.tv/</loc></url>
+<url><loc>https://watch.dropout.tv/browse</loc></url>
+<url><loc>https://watch.dropout.tv/checkout/subscribe</loc></url>
+<url><loc>https://watch.dropout.tv/videos/leveling-up</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://watch.dropout.tv/mp3/season:1</loc></url>
+<url><loc>https://watch.dropout.tv/mp3/season:2</loc></url>
+<url><loc>https://watch.dropout.tv/featured</loc></url>
+</urlset>`;
+  const items = parseSitemap(xml);
+  const item = items.get("leveling-up");
+  if (items.size !== 1 || !item || item.collections.length || !item.lastmod) {
+    throw new Error(JSON.stringify([...items]));
+  }
+  const collections = [...parseSitemapCollections(xml)].join(",");
+  if (collections !== "mp3,featured") throw new Error(collections);
+});
+
+Deno.test("homeCollection files an episode beside its season's others", () => {
+  const known = [{ collection: "make-some-noise-season-5", collectionId: 7 }];
+  const renamed = { showSlug: "noise-boys", seasonNumber: 5 };
+  const got = [
+    homeCollection({ ...renamed, collectionId: 7 }, known),
+    homeCollection({ ...renamed, collectionId: 8 }, known),
+    homeCollection({}, known),
+  ].join(",");
+  if (got !== "make-some-noise-season-5,noise-boys-season-5,unfiled") {
+    throw new Error(got);
   }
 });
 

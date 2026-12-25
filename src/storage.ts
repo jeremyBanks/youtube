@@ -430,7 +430,8 @@ export const DropoutEpisode = z.object({
   slug: z.string().min(1),
   /** the collection it canonically belongs to */
   collection: z.string().min(1),
-  /** every collection the sitemap lists it under */
+  /** every collection the sitemap has listed it under; since December 2026
+   * the sitemap names none, so a newer item has only its own season */
   collections: z.string().array(),
   /** the sitemap's lastmod; a cheap recency proxy until details are fetched */
   lastmod: z.date().optional(),

@@ -11,6 +11,21 @@ const BASE = "https://watch.dropout.tv";
 const USER_AGENT =
   "jeb-youtube-catalogue (+https://github.com/jeremyBanks/youtube)";
 
+// Above the call to main, which runs before anything declared below it.
+
+/** Single-segment pages of the site that are not collections. */
+const NOT_COLLECTIONS = new Set([
+  "browse",
+  "checkout",
+  "faq",
+  "login",
+  "privacy",
+  "tos",
+]);
+
+/** Where an item sits until something says which collection it belongs to. */
+export const UNFILED = "unfiled";
+
 if (import.meta.main) {
   await main();
 }
@@ -27,6 +42,10 @@ export type SitemapItem = {
  * Extracts every `/{collection}/videos/{slug}` entry from the sitemap,
  * grouped by the item slug. Slugs are unique site-wide; the same item is
  * listed under each collection that contains it.
+ *
+ * Since December 2026 the site lists every item once, as a bare
+ * `/videos/{slug}` that names no collection. Such an item has an empty list
+ * here, and `homeCollection` files it from its own page instead.
  */
 export function parseSitemap(xml: string): Map<string, SitemapItem> {
   const items = new Map<string, SitemapItem>();
@@ -42,6 +61,8 @@ export function parseSitemap(xml: string): Map<string, SitemapItem> {
       // of 5,513, saw 1,337 of 3,651 known items, and the shrink guard
       // refused to run.
       /^https:\/\/watch\.dropout\.tv\/([a-z0-9-]+)(?:\/season:(\d+))?\/videos\/([a-z0-9-]+)$/,
+    ) ?? block[1].match(
+      /^https:\/\/watch\.dropout\.tv()()\/videos\/([a-z0-9-]+)$/,
     );
     if (!m) {
       continue;
@@ -51,7 +72,7 @@ export function parseSitemap(xml: string): Map<string, SitemapItem> {
     // what `canonicalCollection` prefers and the linker groups by.
     const collection = season ? `${show}-season-${season}` : show;
     const item = items.get(slug) ?? { collections: [] };
-    if (!item.collections.includes(collection)) {
+    if (collection && !item.collections.includes(collection)) {
       item.collections.push(collection);
     }
     if (block[2]) {
@@ -71,6 +92,56 @@ export function parseSitemap(xml: string): Map<string, SitemapItem> {
 }
 
 /**
+ * The show-level slug of every collection the sitemap names: from
+ * `/{show}/season:{n}` and `/{show}`, which is where the December 2026 form
+ * lists them, and from the front of any item url that still carries one.
+ */
+export function parseSitemapCollections(xml: string): Set<string> {
+  const slugs = new Set<string>();
+  for (
+    const [, slug] of xml.matchAll(
+      /<loc>https:\/\/watch\.dropout\.tv\/([a-z0-9-]+)(?:\/season:\d+)?<\/loc>/g,
+    )
+  ) {
+    if (!NOT_COLLECTIONS.has(slug)) {
+      slugs.add(slug);
+    }
+  }
+  for (const item of parseSitemap(xml).values()) {
+    for (const collection of item.collections) {
+      slugs.add(collection.replace(/-season-\d+$/, ""));
+    }
+  }
+  return slugs;
+}
+
+/**
+ * The collection of an item the sitemap did not file, from what its page
+ * says. The page's numeric collection id is the season's, so an episode we
+ * already hold with the same id names the season as our data does, which
+ * matters for a renamed show. The first episode of a season has no such
+ * sibling, and takes the name the old sitemap would have given it. A trailer
+ * belongs to neither and stays unfiled.
+ */
+export function homeCollection(
+  item: { collectionId?: number; showSlug?: string; seasonNumber?: number },
+  known: Array<{ collection: string; collectionId?: number }>,
+): string {
+  const sibling = item.collectionId === undefined ? undefined : known.find((
+    e,
+  ) => e.collectionId === item.collectionId && e.collection !== UNFILED);
+  if (sibling) {
+    return sibling.collection;
+  }
+  if (!item.showSlug) {
+    return UNFILED;
+  }
+  return item.seasonNumber === undefined
+    ? item.showSlug
+    : `${item.showSlug}-season-${item.seasonNumber}`;
+}
+
+/**
  * Aggregate collections re-list episodes that already live under their own
  * show, so they never count as an item's home.
  */
@@ -85,7 +156,9 @@ function isAggregate(collection: string): boolean {
  * collection if there is one, otherwise the shortest non-aggregate slug,
  * otherwise the shortest of whatever is left.
  */
-export function canonicalCollection(collections: Array<string>): string {
+export function canonicalCollection(
+  collections: Array<string>,
+): string | undefined {
   const byLength = (a: string, b: string) =>
     a.length - b.length || a.localeCompare(b);
   const seasons = collections
@@ -98,7 +171,7 @@ export function canonicalCollection(collections: Array<string>): string {
   if (plain.length) {
     return plain[0];
   }
-  return [...collections].sort(byLength)[0];
+  return [...collections].sort(byLength).at(0);
 }
 
 /**
@@ -452,7 +525,8 @@ export async function main() {
   if (!response.ok) {
     throw new Error(`sitemap fetch failed: HTTP ${response.status}`);
   }
-  const current = parseSitemap(await response.text());
+  const sitemap = await response.text();
+  const current = parseSitemap(sitemap);
   if (current.size === 0) {
     throw new Error("sitemap parsed to zero items; marking nothing");
   }
@@ -482,12 +556,13 @@ export async function main() {
       existing.collections = [
         ...new Set([...existing.collections, ...item.collections]),
       ].sort();
-      existing.collection = canonicalCollection(existing.collections);
+      existing.collection = canonicalCollection(existing.collections) ??
+        existing.collection;
       existing.lastmod = item.lastmod ?? existing.lastmod;
     } else {
       episodes.push({
         slug,
-        collection: canonicalCollection(item.collections),
+        collection: canonicalCollection(item.collections) ?? UNFILED,
         collections: item.collections,
         lastmod: item.lastmod,
         firstSeen: now,
@@ -506,17 +581,26 @@ export async function main() {
     `Sitemap: ${current.size} items; ${added} new, ${removed} newly removed.`,
   );
 
-  // The sitemap names every collection too, as the first path segment of
-  // each item url, so the collection index costs nothing extra. Those are
-  // season-level slugs, though, and a season slug is not a page: fetching
-  // "mice-murder-season-1" lands on the subscription wall. The show-level
-  // slug is, so the season suffix comes off and the seasons collapse into
-  // the one page that actually exists.
+  // The sitemap names every collection too, so the index costs nothing
+  // extra. The page that exists is the show-level one: fetching
+  // "mice-murder-season-1" lands on the subscription wall, so the seasons
+  // collapse into their show. Sizes count what our own records list under
+  // each, since the sitemap no longer says which items a collection holds.
   const sizes = new Map<string, number>();
-  for (const item of current.values()) {
-    for (const collection of item.collections) {
+  for (const slug of parseSitemapCollections(sitemap)) {
+    sizes.set(slug, 0);
+  }
+  if (sizes.size === 0) {
+    throw new Error("sitemap names no collections; marking nothing");
+  }
+  for (const episode of episodes) {
+    if (episode.removedBefore) continue;
+    for (const collection of episode.collections) {
       const show = collection.replace(/-season-\d+$/, "");
-      sizes.set(show, (sizes.get(show) ?? 0) + 1);
+      const size = sizes.get(show);
+      if (size !== undefined) {
+        sizes.set(show, size + 1);
+      }
     }
   }
   let newCollections = 0;
@@ -688,6 +772,12 @@ export async function main() {
     episode.itemId = details.itemId ?? episode.itemId;
     episode.collectionId = details.collectionId ?? episode.collectionId;
     episode.upNextIds = details.upNextIds ?? episode.upNextIds;
+    if (episode.collections.length === 0) {
+      episode.collection = homeCollection(episode, episodes);
+      if (episode.collection !== UNFILED) {
+        episode.collections = [episode.collection];
+      }
+    }
     episode.scrapedAt = new Date();
     scraped += 1;
     if (!details.releaseDate) {

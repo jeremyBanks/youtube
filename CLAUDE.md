@@ -213,7 +213,7 @@ apart, which no weekly run explains.
 
 ## Tests
 
-`deno task test` runs `test.ts`: 44 cases covering the sitemap and episode-page
+`deno task test` runs `test.ts`: 47 cases covering the sitemap and episode-page
 parsers, title normalisation, the playlist diff, storage flushing on an aborted
 run, the channel-playlist merge, the scan and resolve cadences, the video-record
 reader, the credentials advice, the release-date ranking, `aggregate`'s

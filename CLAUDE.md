@@ -14,7 +14,8 @@ is worth reading before a sync.
 One thing not to repeat meanwhile: **This Week on Dropout is curated from the
 vertical, under-a-minute Shorts the @dropout channel posts on Mondays.** Five
 weeks of it were skipped by syncs that filtered out short vertical uploads
-before reading their titles.
+before reading their titles. Announcements that are not the weekly schedule,
+from the same channel, go in the `show: Dropout` doc beside it.
 
 ## When the user asks to "update"
 
@@ -410,6 +411,12 @@ finale. Do the same for another show only if asked; the default above is still
 the default. Playlist order is file order, so position in the file is what
 places them.
 
+**Announcements** repeat the same way. What Dropout says about itself -- prices,
+anniversaries, tours, new features -- is in the season-less `show: Dropout` doc,
+and an announcement that belongs to a show is filed under that show and repeated
+there. One playlist publishes that doc and This Week on Dropout together, by
+date. Merch promos are advertisements and stay out.
+
 Um, Actually's season-less doc is the same container used for a different
 reason: its nine pre-Dropout CollegeHumor episodes, which likewise should not
 count as a season.
@@ -573,8 +580,10 @@ playlist beside the thing it was cut from. "First N minutes" previews above all
 — those are deliberately incomplete — but equally a single moment lifted out of
 an episode, or a short promo cut down from a longer trailer. The full version is
 the entry; the excerpt is noise. This is why the shorts channels are scanned but
-almost never curated. Dirty Laundry's drink videos are excerpts too: every
-episode has a drink segment, and they are cut out of it.
+almost never curated. An official music video is one too, by the owner's ruling:
+MP3 uploads each song on its own, and the episode already carries it. Dirty
+Laundry's drink videos are excerpts too: every episode has a drink segment, and
+they are cut out of it.
 
 A Short is judged by what it holds, not by its shape or length:
 

@@ -679,18 +679,23 @@ Unlisted itself, and in the order the videos were originally uploaded.
 """
 
 
+# Dropout talking about Dropout: the weekly schedule, and the `Dropout` doc's
+# announcements, interleaved by date. It was the schedule alone until December
+# 2026, under the name that now comes second.
+#
 # No ${ALL_EPISODES} in the name, deliberately. The completeness label resolves
 # to "Full Episodes" here, because the claim is unknowable by design: nothing in
 # this playlist links to watch.dropout.tv, and episodesMissingFrom refuses to
 # read that silence as completeness. But the label exists to tell a real episode
-# from a clips channel, and this playlist is sixty-second announcements
-# throughout -- so both halves of that distinction are false, and the word
-# "Episodes" misleads whichever way it lands.
+# from a clips channel, and these are announcements throughout -- so both halves
+# of that distinction are false, and the word "Episodes" misleads whichever way
+# it lands.
 [PLO1fxb_kFQvY]
-name = "This Week on Dropout"
-show = "This Week on Dropout"
+name = "Dropout Announcements (This Week on Dropout and More)"
+show = ["This Week on Dropout", "Dropout"]
+chronological = true
 description = """
-${HOURS}-hour playlist of ${EPISODES} weekly schedule announcements from the @Dropout channel: a minute each, posted every Monday, naming what the week is about to bring. ${MAYBE_MEMBERS_ONLY}
+${HOURS}-hour playlist of ${EPISODES} announcements and ${EXTRAS} trailers in which Dropout talks about Dropout: the schedule posted every Monday since June 2024, along with price changes, anniversaries, tours, new features and other news. ${MAYBE_MEMBERS_ONLY}
 """
 
 [PLeFofbWq1F4s]

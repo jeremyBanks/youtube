@@ -10561,6 +10561,9 @@ videos:
 # and the published description does not use ${SEASONS}, so nothing needs one.
 show: This Week on Dropout
 videos:
+  - episode: "2024-06-24. The Biggest Week in Dropout History"
+    public: hpfTWFnv66E
+    published: 2024-06-24
   - episode: "2024-07-01. Dropout Has a Big Week Ahead (07/01/2024)"
     public: N01RawUb8rU
     published: 2024-07-01
@@ -10955,6 +10958,100 @@ videos:
   - episode: "2026-12-21. Jeremy & Angela On Very Important People & Brian David Gilbert On Smartypants S3 Finale!"
     public: zJ8TN4Yfk0M
     published: 2026-12-21
+---
+
+# Dropout talking about Dropout: what belongs to the service rather than to any
+# show. Price changes, anniversaries, tours, new features, messages. No
+# `season:` key, for the same reason as This Week on Dropout, and published in
+# one playlist with it, by date.
+#
+# An announcement that does belong to a show is filed there and repeated here,
+# the way a Game Changer crossover is in both shows' docs. Merch promos are
+# advertisements and are left out.
+show: Dropout
+videos:
+  # Also filed under Um, Actually season 4.
+  - special: "Um, Actually Home Game Kickstarter Announcement"
+    public: bV0cjYLYTjM
+    members: 3a38rJV7J3M
+    published: 2021-05-13
+  # Also filed under Dimension 20. No `quarantine:` here, so that Dropout in
+  # Quarantine goes on taking it from there and only once.
+  - special: "Dimension 20 Update: A Safe Return to the Dome"
+    members: BKiox8GK4MI
+    published: 2021-05-21
+  - special: Welcome To Dropout.tv
+    public: PlCHRkH9tEk
+    published: 2023-08-22
+  - special: Dropout's 5th Anniversary (and What's Coming Next)
+    public: bvX3oinPTCg
+    published: 2023-09-26
+  - special: What's Coming To Dropout.tv In 2024
+    public: ZVbkHX-P9Rk
+    published: 2023-12-20
+  # The sixth anniversary's: a trailer for the whole service.
+  - special: What's On Dropout? (We're Glad You Asked!)
+    public: duPATnOqzgI
+    published: 2024-09-26
+  # Also filed under Dimension 20.
+  - special: Dimension 20 2025 Tour Announcement
+    public: DYfW0UG7KV8
+    public short: kuGo_Szb_3M
+    published: 2024-10-15
+  - trailer: Dropout Improv Trailer
+    dropout: dropout-improv-trailer
+    public: njP-TGU2ULY
+    published: 2024-11-19
+  - special: Dropout Price Change Announcement
+    public: prRmZJu5H58
+    published: 2025-04-04
+  - trailer: Dropout Improv Summer 2025 Tour Trailer
+    dropout: dropout-improv-summer-2025-tour-trailer
+    public: L__PLWjvgQI
+    published: 2025-04-21
+  # The seventh anniversary's, made of fans' TikToks.
+  - special: thank you :D
+    public: 2IAPeSbFq_M
+    published: 2025-09-26
+  # The Superfan tier.
+  - special: Dropout Is Going To Charge You More (if you want)
+    public: HSdF2qVdwrU
+    public short: vp9W-UZ1bYo
+    published: 2025-10-21
+  - special: Introducing Dropout 24/7
+    public: QmFu1RYyfJQ
+    public short: Zi0_QfphgEk
+    published: 2026-02-17
+  # Also filed under Game Changer season 8.
+  - special: "Game Changer: Home Edition Kickstarter Announcement"
+    public: "-D5sxZnD5mo"
+    published: 2026-05-05
+  - special: Sam Reich Is Going Live Tomorrow For 6 Hours
+    public: mdxWYfF8Dio
+    published: 2026-06-04
+  - special: Dropout Wants You To Share Your Password
+    public: FNhUVT0yqHs
+    published: 2026-06-23
+  # Also filed under The Don Hertzfeldt Collection.
+  - special: How Dropout Got the Don Hertzfeldt Collection
+    public: c3_2MQliYHc
+    published: 2026-08-04
+  # Sam Reich on why Hundreds of Beavers is on Dropout in the US alone.
+  - special: The Best Indie Comedy of the 2020s Is Now On Dropout*
+    public: 37Cpyyzf2MM
+    published: 2026-09-29
+  - trailer: Dropout Improv Spring 2027 Tour Trailer
+    public: dAodMQmEWBg
+    published: 2026-12-08
+  - special: Dropout 2026 Price Change Announcement (feat. Robert Reich)
+    public: J06Esi1-5qo
+    published: 2026-12-13
+  - special: A Special Message From Dropout
+    dropout: a-special-message-from-dropout
+    public: FjmzFnl9im4
+    public short: DUoCXIOeVyg
+    published: 2026-12-15
+
 ---
 show: MP3
 season: Season 1

@@ -1,8 +1,8 @@
 # Proposal: a sync anyone can pick up, and an archive worth keeping
 
-**Status: D1, D2 and D3 were approved and done on 2026-12-26. Everything else
-awaits the owner's approval.** Until then, syncing continues exactly as
-`CLAUDE.md` describes.
+**Status, 2026-12-26: D1, D2 and D3 are done, and D6 in a different shape. D7 is
+declined. Everything else awaits the owner's approval.** Until then, syncing
+continues exactly as `CLAUDE.md` describes.
 
 Written 2026-12-26, after about twenty syncs run from one long session, a
 re-read of the whole repository, and the owner's request to reconsider the
@@ -39,18 +39,19 @@ Deno.
 Each can be answered in a line. My recommendation is in brackets.
 
 1. Approve A, B and C as a block? [yes]
-2. Which of D4 to D7? [D4 and D5 yes; D6 is your call; D7 only if you say so]
+2. Which of D4 and D5? [both]
 3. Rust before B, or after? [after: see E]
 4. May the YouTube login's refresh token live in the environment's variables,
    beside the API key and client secret that are already there? [yes]
 5. Should a playlist that matches Dropout's own stay listed until the match has
    held for two weeks? [yes: see F1]
-6. Are MP3's official music videos extras of the show? I have been leaving them
-   out as copies of segments inside the episodes. [your call]
-7. Are Very Important People's "How We Made…" Shorts behind-the-scenes extras? I
-   have been leaving them out on the guess that they are cut from Last Looks.
-   Nobody has watched them to check. [your call]
-8. Should channel-level announcements have a home? See D6. [your call]
+6. Are Very Important People's "How We Made…" Shorts behind-the-scenes extras?
+   The owner will watch some. The evidence so far says they are cut from Last
+   Looks; see the appendix. [leave them out unless a viewing says otherwise]
+
+Answered on 2026-12-26: MP3's official music videos are clips, not extras.
+Channel-level announcements share a playlist with This Week on Dropout (D6).
+There is to be no public copy of the archive (D7).
 
 ## What a sync costs today
 
@@ -283,13 +284,14 @@ Each is small, additive and independent.
   - `gone.md`: every curated upload that no longer exists, every Dropout page
     since removed, and shows such as Lonely and Horny that survive only as
     entries, each with its last known title and dates.
-- **D6. A home for channel-level announcements.** The 2026 price-change
-  announcement, the year-end message and the Dropout Improv tour trailer belong
-  to no show, so they are in no playlist. A season-less `show: Dropout` document
-  would hold them, as Dimension 20's show-level announcements are held now.
-- **D7. Copies outside GitHub.** The archive's only home is this repository.
-  Software Heritage will archive a public repository on request. That is an
-  outward-facing action, so I have not done it and will not without a yes.
+- **D6. A home for channel-level announcements. Done**, as the owner preferred:
+  the This Week on Dropout playlist became "Dropout Announcements (This Week on
+  Dropout and More)". It also takes a new season-less `show: Dropout` document
+  holding price changes, anniversaries, tours and the like, along with
+  announcements such as the return to the Dome that stay filed under their own
+  shows too.
+- **D7. Copies outside GitHub. Declined.** Do not submit the repository to any
+  public archive.
 
 Considered and not proposed: thumbnails and captions. Images would bloat the
 repository, and a thumbnail's address follows from the video id while the video
@@ -383,12 +385,16 @@ This is the seed for B4.
   `3m77I9kDNSg` (sing and duet), `67s4_axgx7A` (acoustic version), and from the
   2026-11-30 review `zzfSbdkQRzA`, `_inBW4AVtvw`, `1yNIHpDMn4E`, `qx0s4DpIpBk`,
   `Bb5lcgTYXaw`, `kKMkFIOyA7U`, `YUQZTXwn2RY`.
-- MP3's official music videos on the main channel: decision 6.
-- Very Important People "How We Made…" Shorts, four so far, including
-  `w45KUbM-wN0` and `Z1JhcK1CbWM`: decision 7.
+- Very Important People "How We Made…" Shorts: `gmtzIA4qPgI`, `hm1iCrPgeo4`,
+  `w45KUbM-wN0`, `Z1JhcK1CbWM`. The first two send viewers to Linda Elizabeth
+  Marie Braintree's Last Looks for the rest of the makeover. The other two cover
+  Ben Schwartz's costume and Vic's new look, which are the two things Dropout's
+  synopsis for Johnny Cupid's Last Looks promises. That points to clips, but
+  nobody has compared the footage.
+- Three Sam Reich Shorts that look made for the channel and may belong with the
+  announcements: `Gn8csLnVWSg` (Corrections), `snid8gf_M1E` (Dropout Math) and
+  `p66-tE23b_E` (Horizontal Videos), all December 2025.
 - "Every Time Vic Michaelis Breaks in Very Important People (Seasons 1-3)",
   `4lnnyhI9nrU`, a 16-minute official compilation left out as an excerpt.
-- Channel-level announcements with no home: `FjmzFnl9im4` (year-end message),
-  `J06Esi1-5qo` (price change), `dAodMQmEWBg` (Dropout Improv tour trailer).
 - Fatal Decision: four private 2016 uploads still unplaced, listed in the
   comment at the top of its season document.

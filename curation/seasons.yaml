@@ -10967,8 +10967,8 @@ videos:
 #
 # An announcement that does belong to a show is filed there and repeated here,
 # the way a Game Changer crossover is in both shows' docs. Merch promos count,
-# from the shows' own channels too, and so do clips whose description sells
-# merch. Those clips are not all added yet.
+# from the shows' own channels too, where the video was made to sell the thing.
+# An ordinary clip with a store link in its description is still a clip.
 show: Dropout
 videos:
   # Also filed under Um, Actually season 4.

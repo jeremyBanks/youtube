@@ -415,8 +415,8 @@ places them.
 anniversaries, tours, new features -- is in the season-less `show: Dropout` doc,
 and an announcement that belongs to a show is filed under that show and repeated
 there. One playlist publishes that doc and This Week on Dropout together, by
-date. Merch promos belong in it, by the owner's ruling, wherever they were
-posted, and so do clips whose description sells merch.
+date. Merch promos belong in it too, wherever they were posted; an ordinary clip
+from an episode with a store link in its description does not.
 
 Um, Actually's season-less doc is the same container used for a different
 reason: its nine pre-Dropout CollegeHumor episodes, which likewise should not

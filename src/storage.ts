@@ -14,6 +14,16 @@ export type ChannelId = z.TypeOf<typeof ChannelId>;
 export const DateTime = z.date();
 export type DateTime = z.TypeOf<typeof DateTime>;
 
+/**
+ * A title a video used to have, and when a scan first found it replaced. The
+ * change happened some time between that scan and the one before it.
+ */
+export const FormerTitle = z.object({
+  title: z.string(),
+  replacedBefore: z.date(),
+});
+export type FormerTitle = z.TypeOf<typeof FormerTitle>;
+
 /** Duration in seconds */
 export const Duration = z.number().positive().finite();
 export type Duration = z.TypeOf<typeof Duration>;
@@ -61,6 +71,13 @@ export const Video = z.object({
    */
   uploadedAt: z.date().optional(),
   /**
+   * When a scan of ours first listed this video. Not a date about the video:
+   * a channel added to the configuration has its whole back catalogue first
+   * seen that day. Recorded from 2026-12-26, so an absent one means the video
+   * was already on record by then.
+   */
+  firstSeen: z.date().optional(),
+  /**
    * The date at which this video stopped appearing in the channel's uploads
    * playlist. Removed, not deleted: an unlisted video leaves the listing in
    * exactly the same way a destroyed one does, so a scan alone cannot tell
@@ -85,6 +102,8 @@ export const Video = z.object({
    */
   absence: z.enum(["private", "deleted", "unknown"]).optional(),
   title: z.string().min(1),
+  /** Titles it had before that one, oldest first. */
+  formerTitles: FormerTitle.array().optional(),
   duration: z.number(),
   membersOnly: z.literal(true).optional(),
   /** Region codes where this video is allowed. If absent, it's allowed in all regions. */
@@ -191,6 +210,8 @@ export const ResolvedVideo = z.object({
   channelId: z.string().optional(),
   channelTitle: z.string().optional(),
   title: z.string().optional(),
+  /** titles it had before that one, oldest first */
+  formerTitles: FormerTitle.array().optional(),
   /** when the file went live; there is no playlist-add time to have */
   uploadedAt: z.date().optional(),
   duration: z.number().optional(),
@@ -299,7 +320,9 @@ export const ChannelPlaylistEntry = z.object({
   ownerChannelTitle: z.string().optional(),
   /**
    * The entry's own title and description. For a private, unlisted or
-   * foreign video this is the only record of either that we can obtain.
+   * foreign video this is the only record of either that we can obtain. A
+   * private or deleted video is listed as "Private video" or "Deleted video",
+   * and that is stored only where the real title was never seen.
    */
   title: z.string().optional(),
   description: z.string().optional(),
@@ -430,8 +453,8 @@ export const DropoutEpisode = z.object({
   slug: z.string().min(1),
   /** the collection it canonically belongs to */
   collection: z.string().min(1),
-  /** every collection the sitemap has listed it under; since December 2026
-   * the sitemap names none, so a newer item has only its own season */
+  /** every collection it has been listed under: by the sitemap until December
+   * 2026, and since then by whichever show pages the upcoming pass reads */
   collections: z.string().array(),
   /** the sitemap's lastmod; a cheap recency proxy until details are fetched */
   lastmod: z.date().optional(),
@@ -501,6 +524,57 @@ export const openDropoutCollectionStorage = () =>
     "data/dropout-collections.yaml",
     DropoutCollection,
     ["slug"],
+  );
+
+/**
+ * An episode a show page announced before its release. See `src/upcoming.ts`.
+ *
+ * Its own file rather than a `DropoutEpisode`, because that file is the
+ * sitemap's and an announcement is not in the sitemap: it would be marked
+ * removed on the next pass, and counted as an episode our playlists lack.
+ * Never deleted. What an episode was first said to be is the part that
+ * nothing else keeps once it is out.
+ */
+export const DropoutUpcoming = z.object({
+  /** the numeric VHX id, which it keeps on release */
+  itemId: z.number().int(),
+  slug: z.string().min(1),
+  /** the show page it was found on */
+  showSlug: z.string().min(1),
+  seasonNumber: z.number().int().optional(),
+  episodeNumber: z.number().int().optional(),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  /** the day announced; the badge gives no year, so that part is inferred */
+  releaseDate: PlainDate.optional(),
+  /** the badge, verbatim, as last seen */
+  badge: z.string(),
+  /** in seconds */
+  duration: z.number().optional(),
+  /** what was announced before a rewording or a change of date, oldest first */
+  former: z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    releaseDate: PlainDate.optional(),
+    replacedBefore: z.date(),
+  }).array().optional(),
+  firstSeen: DateTime,
+  /** when it was first observed to be out */
+  releasedBefore: z.date().optional(),
+  /** when it was first observed gone from the page without having come out */
+  withdrawnBefore: z.date().optional(),
+});
+export type DropoutUpcoming = z.TypeOf<typeof DropoutUpcoming>;
+
+let dropoutUpcomingStorage:
+  | undefined
+  | Promise<Array<DropoutUpcoming>> = undefined;
+
+export const openDropoutUpcomingStorage = () =>
+  dropoutUpcomingStorage ??= open(
+    "data/dropout-upcoming.yaml",
+    DropoutUpcoming,
+    ["firstSeen", "itemId"],
   );
 
 let dropoutStorage:

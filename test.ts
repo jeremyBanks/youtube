@@ -398,6 +398,249 @@ Deno.test("mergeEntries leaves departed entries where they were", () => {
   }
 });
 
+Deno.test("mergeEntries remembers a video that has gone private", () => {
+  const now = new Date("2026-12-26T00:00:00Z");
+  const held = {
+    videoId: "aaaaaaaaaaa",
+    position: 0,
+    addedAt: now,
+    videoPublishedAt: now,
+    ownerChannelTitle: "Dropout",
+    title: "Johnny Cupid",
+    description: "Looking for a comeback.",
+  };
+  const gone = {
+    videoId: "aaaaaaaaaaa",
+    position: 4,
+    addedAt: now,
+    privacyStatus: "private",
+    title: "Private video",
+    description: "This video is private.",
+  };
+  const [entry] = mergeEntries([held], [gone], now);
+  if (
+    entry.title !== held.title || entry.description !== held.description ||
+    entry.ownerChannelTitle !== "Dropout" || !entry.videoPublishedAt
+  ) {
+    throw new Error(JSON.stringify(entry));
+  }
+  // What was observed about it now still wins.
+  if (entry.privacyStatus !== "private" || entry.position !== 4) {
+    throw new Error("observation lost");
+  }
+  // Never having known the title, the placeholder is what there is; and a
+  // video made public again takes its real one.
+  const [unknown] = mergeEntries([gone], [gone], now);
+  if (unknown.title !== "Private video") throw new Error(unknown.title);
+  const [back] = mergeEntries([gone], [held], now);
+  if (back.title !== held.title) throw new Error(back.title);
+});
+
+// Unreleased episodes, against trimmed excerpts of real show pages.
+import {
+  comingDate,
+  markReleased,
+  nextPage,
+  parseSeasonCards,
+  recordUpcoming,
+  showsToRead,
+  sitemapSeasons,
+} from "./src/upcoming.ts";
+import type {
+  DropoutCollection,
+  DropoutEpisode,
+  DropoutUpcoming,
+} from "./src/storage.ts";
+
+const RELEASED_CARD = `
+<li class="js-collection-item
+    collection-item-4327178 item-type-video"
+    data-item-id="4327178" data-item-type="video">
+  <a href="https://watch.dropout.tv/very-important-people/season:4/videos/purple-and-the-green" class="browse-item-link">
+    <div class="duration-container
+      is-locked
+      "
+    >
+      26:14
+    </div>
+  </a>
+  <strong title="Purple and the Green">Purple and the Green</strong>
+  <span class='media-identifier media-episode'>Episode 2</span>
+</li>`;
+const UPCOMING_CARD = `
+<li class="js-collection-item
+    collection-item-4327185 item-type-video"
+    data-item-id="4327185" data-item-type="video">
+  <a href="https://watch.dropout.tv/very-important-people/season:4/videos/the-specter-of-the-studio" class="browse-item-link">
+    <span
+      style="background-color: #FFFFFF"
+      data-testid="coming-soon-badge-text"
+    >
+      Coming Jan 7
+    </span>
+    <div class="duration-container
+      is-locked
+      "
+    >
+      17:35
+    </div>
+  </a>
+  <strong title="The Specter of the Studio">
+    The Specter of the Studio
+  </strong>
+  <span class='media-identifier media-episode'>Episode 3</span>
+  <div
+       class="tooltip background-white" id="collection-tooltip-4327185">
+    <h4 class="transparent"><span class='media-identifier media-episode'>Episode 3</span> </h4>
+    <div class="transparent padding-top-medium">
+      <p>The Specter (Lou Wilson) proves the studio houses more than dusty equipment &amp; props.</p>
+    </div>
+  </div>
+</li>`;
+
+Deno.test("parseSeasonCards tells an announced episode from a released one", () => {
+  const cards = parseSeasonCards(`<ul>${RELEASED_CARD}${UPCOMING_CARD}</ul>`);
+  if (cards.length !== 2) throw new Error(String(cards.length));
+  if (cards[0].badge !== undefined || cards[0].duration !== 1574) {
+    throw new Error(JSON.stringify(cards[0]));
+  }
+  const got = JSON.stringify(cards[1]);
+  const want = JSON.stringify({
+    slug: "the-specter-of-the-studio",
+    itemId: 4327185,
+    showSlug: "very-important-people",
+    seasonNumber: 4,
+    episodeNumber: 3,
+    title: "The Specter of the Studio",
+    description:
+      "The Specter (Lou Wilson) proves the studio houses more than dusty equipment & props.",
+    duration: 1055,
+    badge: "Coming Jan 7",
+  });
+  if (got !== want) throw new Error(got);
+
+  // The last item of a long season is past the first page, so an unfollowed
+  // "Show More" hides precisely what this looks for.
+  const more = `<a data-load-more=""
+     data-load-more-target="js-load-more-items-container"
+     href="/smartypants?html=1&amp;page=2">Show More</a>`;
+  if (nextPage(more) !== 2) throw new Error(String(nextPage(more)));
+  if (nextPage(UPCOMING_CARD) !== undefined) throw new Error("no more pages");
+});
+
+Deno.test("comingDate supplies the year the badge leaves out", () => {
+  const on = (badge: string, now: string) =>
+    comingDate(badge, new Date(`${now}T20:00:00Z`));
+  const got = [
+    on("Coming Dec 28", "2026-12-26"),
+    on("Coming Jan 7", "2026-12-26"),
+    // A badge can outlive its day, across New Year included.
+    on("Coming Dec 28", "2026-12-30"),
+    on("Coming Dec 31", "2027-01-02"),
+    on("Coming Soon", "2026-12-26"),
+  ].join();
+  if (got !== "2026-12-28,2027-01-07,2026-12-28,2026-12-31,") {
+    throw new Error(got);
+  }
+});
+
+Deno.test("an announcement is kept through revision, release and withdrawal", () => {
+  const day = (d: number) => new Date(Date.UTC(2026, 11, d, 20));
+  const [card] = parseSeasonCards(UPCOMING_CARD);
+  const show = "very-important-people";
+  const upcoming: Array<DropoutUpcoming> = [];
+  recordUpcoming(upcoming, show, [card], day(26));
+  // Read again unchanged, it is the same announcement.
+  recordUpcoming(upcoming, show, [card], day(27));
+  if (upcoming.length !== 1 || upcoming[0].former) {
+    throw new Error(JSON.stringify(upcoming));
+  }
+  // Moved and renamed, slug and all, it still is.
+  recordUpcoming(
+    upcoming,
+    show,
+    [{
+      ...card,
+      slug: "the-ghost",
+      title: "The Ghost",
+      badge: "Coming Jan 14",
+    }],
+    day(28),
+  );
+  const [item] = upcoming;
+  if (
+    upcoming.length !== 1 || item.releaseDate !== "2027-01-14" ||
+    item.former?.[0].title !== "The Specter of the Studio" ||
+    item.former[0].releaseDate !== "2027-01-07" ||
+    "description" in item.former[0]
+  ) {
+    throw new Error(JSON.stringify(upcoming));
+  }
+
+  // In the sitemap but still badged is not out; without the badge it is.
+  const episodes = [
+    { slug: "the-ghost", collection: "x", collections: [], firstSeen: day(1) },
+  ] as Array<DropoutEpisode>;
+  markReleased(upcoming, episodes, new Set([item.itemId]), day(29));
+  if (item.releasedBefore) throw new Error("released while still badged");
+  markReleased(upcoming, episodes, new Set(), day(30));
+  if (upcoming[0].releasedBefore?.getTime() !== day(30).getTime()) {
+    throw new Error("not marked released");
+  }
+  // Released, its absence from a later page is not a withdrawal.
+  recordUpcoming(upcoming, show, [], day(31));
+  if (item.withdrawnBefore) throw new Error("released item withdrawn");
+
+  // Gone without coming out, it is; and only by its own show's page.
+  const pending: Array<DropoutUpcoming> = [];
+  recordUpcoming(pending, show, [card], day(26));
+  recordUpcoming(pending, "smartypants", [], day(27));
+  if (pending[0].withdrawnBefore) throw new Error("wrong show withdrew it");
+  recordUpcoming(pending, show, [], day(27));
+  if (!pending[0].withdrawnBefore) throw new Error("not withdrawn");
+});
+
+Deno.test("showsToRead finds active, new and returning shows", () => {
+  const now = new Date("2026-12-26T20:00:00Z");
+  const episode = (collection: string, releaseDate: string) => ({
+    slug: collection,
+    collection,
+    collections: [collection],
+    releaseDate,
+    firstSeen: now,
+  });
+  const old = new Date("2026-09-01T00:00:00Z");
+  const seasons = sitemapSeasons(
+    [
+      "smartypants/season:3",
+      "smartypants/season:1",
+      "badman/season:1",
+      "game-changer/season:9",
+      "spam-likely/season:1",
+    ].map((p) => `<loc>https://watch.dropout.tv/${p}</loc>`).join(""),
+  );
+  if (seasons.get("smartypants") !== 3) throw new Error("newest season");
+  const got = showsToRead(
+    [
+      episode("smartypants-season-3", "2026-12-25"),
+      episode("badman-season-1", "2015-01-01"),
+      // Last released long ago, but the sitemap names a season we lack.
+      episode("game-changer-season-8", "2025-12-01"),
+      // A list, not a show: nothing to read for all that it is active.
+      episode("featured", "2026-12-16"),
+    ],
+    [
+      { slug: "spam-likely", firstSeen: now },
+      { slug: "a-single-film", firstSeen: now },
+      { slug: "badman", firstSeen: old },
+    ] as Array<DropoutCollection>,
+    [],
+    seasons,
+    now,
+  ).join();
+  if (got !== "game-changer,smartypants,spam-likely") throw new Error(got);
+});
+
 // Scheduling. Pure functions taking an explicit `now`, so the suite stays
 // offline and never mocks the clock.
 import {
@@ -511,8 +754,8 @@ Deno.test("intervalFor picks the interval from the last verdict", () => {
   }
 });
 
-import { embedSizeOf, videoDetails } from "./src/video.ts";
-import { upsertMerge } from "./src/common.ts";
+import { embedSizeOf, observeVideo, videoDetails } from "./src/video.ts";
+import type { Video } from "./src/storage.ts";
 
 const EMBED = (w: number, h: number) =>
   `<iframe width="${w}" height="${h}" src="//www.youtube.com/embed/x"></iframe>`;
@@ -585,35 +828,43 @@ Deno.test("embedSizeOf reads the shape, and only 16:9 counts as default", () => 
   if (wide.embedSize !== undefined) throw new Error(String(wide.embedSize));
 });
 
-Deno.test("upsertMerge keeps fields the update does not mention", () => {
+Deno.test("observeVideo dates a new video, and merges over a known one", () => {
+  const scanned = (more: Partial<Video>): Video => ({
+    videoId: "abcdefghijk",
+    channelId: "UCaaaaaaaaaaaaaaaaaaaaaa",
+    publishedAt: new Date("2026-12-01T00:00:00Z"),
+    title: "Making Your DM Kiss Your Dice",
+    duration: 61,
+    ...more,
+  });
+  const first = new Date("2026-12-01T12:00:00Z");
+  const later = new Date("2026-12-02T12:00:00Z");
+  const videos: Array<Video> = [];
+  observeVideo(videos, scanned({ membersOnly: true }), first);
+  const video = videos[0];
+  if (video.firstSeen !== first) throw new Error("firstSeen not set");
+
   // The case that matters: a scan re-seeing a video must not erase what
-  // `resolve` concluded about it.
-  const rows = [{
-    videoId: "a",
-    title: "old",
-    privacyStatus: "unlisted",
-  }] as Array<Record<string, unknown>>;
-  upsertMerge(
-    rows,
-    { videoId: "a", title: "new" },
-    (x, y) => x.videoId === y.videoId,
-  );
-  if (rows.length !== 1) throw new Error(String(rows.length));
-  if (rows[0].title !== "new") throw new Error("title should update");
-  if (rows[0].privacyStatus !== "unlisted") {
-    throw new Error("privacyStatus should survive");
+  // `resolve` concluded about it, nor when we first saw it.
+  video.privacyStatus = "unlisted";
+  observeVideo(videos, scanned({ membersOnly: undefined }), later);
+  if (videos.length !== 1) throw new Error(String(videos.length));
+  if (video.privacyStatus !== "unlisted") throw new Error("verdict erased");
+  if (video.firstSeen !== first) throw new Error("firstSeen moved");
+  if (video.membersOnly !== undefined) throw new Error("flag not cleared");
+  if (video.formerTitles) throw new Error("an unchanged title was recorded");
+
+  // A retitle keeps the title it replaces.
+  const now = new Date("2026-12-03T12:00:00Z");
+  observeVideo(videos, scanned({ title: "Bullying Your DM" }), now);
+  if (video.title !== "Bullying Your DM") throw new Error(video.title);
+  const [former] = videos[0].formerTitles ?? [];
+  if (
+    former?.title !== "Making Your DM Kiss Your Dice" ||
+    former.replacedBefore !== now
+  ) {
+    throw new Error(JSON.stringify(video.formerTitles));
   }
-  // An explicit undefined still clears, which is how a lifted restriction goes.
-  upsertMerge(
-    rows,
-    { videoId: "a", privacyStatus: undefined },
-    (x, y) => x.videoId === y.videoId,
-  );
-  if (rows[0].privacyStatus !== undefined) throw new Error("should clear");
-  // And an unmatched update is appended.
-  upsertMerge(rows, { videoId: "b" }, (x, y) => x.videoId === y.videoId);
-  const ids = rows.map((row) => row.videoId).join();
-  if (ids !== "a,b") throw new Error(ids);
 });
 
 // The playlist diff is not exported, so this exercises the same subsequence

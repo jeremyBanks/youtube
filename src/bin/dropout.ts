@@ -3,9 +3,20 @@ import { delay } from "@std/async";
 import {
   openDropoutCollectionStorage,
   openDropoutStorage,
+  openDropoutUpcomingStorage,
 } from "../storage.ts";
 import { getDropoutConfig } from "../config.ts";
-import { mapOptional, retryWithBackoff } from "../common.ts";
+import { decodeEntities, mapOptional, retryWithBackoff } from "../common.ts";
+import {
+  markReleased,
+  nextPage,
+  pacificDate,
+  parseSeasonCards,
+  recordUpcoming,
+  type SeasonCard,
+  showsToRead,
+  sitemapSeasons,
+} from "../upcoming.ts";
 
 const BASE = "https://watch.dropout.tv";
 const USER_AGENT =
@@ -25,6 +36,9 @@ const NOT_COLLECTIONS = new Set([
 
 /** Where an item sits until something says which collection it belongs to. */
 export const UNFILED = "unfiled";
+
+/** A season grid shows 24 items to a page; no season has filled five pages. */
+const MAX_PAGES = 5;
 
 if (import.meta.main) {
   await main();
@@ -172,30 +186,6 @@ export function canonicalCollection(
     return plain[0];
   }
   return [...collections].sort(byLength).at(0);
-}
-
-/**
- * Undoes the HTML escaping in page metadata. og:title carries entities
- * (`&amp;`, `&#39;`) that would otherwise be stored verbatim and defeat any
- * comparison against a curated title.
- */
-function decodeEntities(text: string): string {
-  const named: Record<string, string> = {
-    amp: "&",
-    lt: "<",
-    gt: ">",
-    quot: '"',
-    apos: "'",
-    nbsp: " ",
-  };
-  return text.replace(
-    /&(?:#(\d+)|#[xX]([0-9a-fA-F]+)|([a-zA-Z]+));/g,
-    (whole, dec, hex, name) => {
-      if (dec) return String.fromCodePoint(Number(dec));
-      if (hex) return String.fromCodePoint(parseInt(hex, 16));
-      return named[name] ?? whole;
-    },
-  );
 }
 
 /**
@@ -498,6 +488,44 @@ async function politeFetch(
   return response;
 }
 
+/**
+ * Every item on a show's newest season, following "Show More" to the end:
+ * an unreleased episode is the last item, so it is the first page's limit
+ * that would hide it. Undefined unless the whole grid was read, since part of
+ * one cannot say that anything has been withdrawn.
+ */
+async function seasonCards(
+  show: string,
+  state: { cookie?: string; delaySeconds: number },
+): Promise<Array<SeasonCard> | undefined> {
+  const cards: Array<SeasonCard> = [];
+  let number: number | undefined = 1;
+  while (number !== undefined) {
+    if (number > MAX_PAGES) {
+      console.warn(`  ${show} runs past ${MAX_PAGES} pages; not recording it`);
+      return undefined;
+    }
+    const suffix = number === 1 ? "" : `?page=${number}`;
+    const page = await politeFetch(`${BASE}/${show}${suffix}`, state);
+    if (!page.ok) {
+      console.warn(`  skipping ${show}${suffix}: HTTP ${page.status}`);
+      await page.body?.cancel();
+      return undefined;
+    }
+    const html = await page.text();
+    const found = parseSeasonCards(html);
+    if (found.length === 0) {
+      // A show without a page answers with the home page, which has no grid.
+      console.warn(`  no season grid on ${show}${suffix}`);
+      return undefined;
+    }
+    cards.push(...found);
+    const next = nextPage(html);
+    number = next !== undefined && next > number ? next : undefined;
+  }
+  return cards;
+}
+
 /** Command-line entry point. */
 export async function main() {
   const config = await getDropoutConfig();
@@ -512,6 +540,7 @@ export async function main() {
 
   const episodes = await openDropoutStorage();
   const collections = await openDropoutCollectionStorage();
+  const upcoming = await openDropoutUpcomingStorage();
   const now = new Date();
   const state = {
     cookie: undefined as string | undefined,
@@ -794,4 +823,66 @@ export async function main() {
   console.info(
     `Done: ${scraped} scraped this run, ${remaining} remaining.`,
   );
+  if (only) {
+    return;
+  }
+
+  // -- upcoming pass: what the active shows say is on its way --
+
+  // Last, and outside the budget, which exists to spread a backlog out. These
+  // pages change, so they are read every run, and there are about a dozen.
+  const shows = showsToRead(
+    episodes,
+    collections,
+    upcoming,
+    sitemapSeasons(sitemap),
+    now,
+  );
+  console.info(`Reading ${shows.length} show pages for what is coming.`);
+  const stillComing = new Set<number>();
+  const totals = { announced: 0, revised: 0, withdrawn: 0 };
+  for (const show of shows) {
+    const cards = await seasonCards(show, state);
+    if (!cards) {
+      continue;
+    }
+    for (const card of cards) {
+      if (card.badge) {
+        stillComing.add(card.itemId);
+      }
+      // Which collection holds what, which the sitemap stopped saying. The
+      // record's home is left alone: it is settled when its page is read.
+      const episode = episodes.find((e) => e.slug === card.slug);
+      if (episode && card.seasonNumber !== undefined) {
+        const collection = `${show}-season-${card.seasonNumber}`;
+        if (!episode.collections.includes(collection)) {
+          episode.collections = [...episode.collections, collection].sort();
+        }
+      }
+    }
+    const counts = recordUpcoming(upcoming, show, cards, now);
+    totals.announced += counts.announced;
+    totals.revised += counts.revised;
+    totals.withdrawn += counts.withdrawn;
+  }
+  const released = markReleased(upcoming, episodes, stillComing, now);
+  console.info(
+    `Upcoming: ${totals.announced} newly announced, ${totals.revised} ` +
+      `revised, ${released} now out, ${totals.withdrawn} withdrawn.`,
+  );
+  for (
+    const item of upcoming
+      .filter((u) => !u.releasedBefore && !u.withdrawnBefore)
+      .sort((a, b) =>
+        (a.releaseDate ?? "~").localeCompare(b.releaseDate ?? "~")
+      )
+  ) {
+    const late = item.releaseDate && item.releaseDate < pacificDate(now)
+      ? " (overdue)"
+      : "";
+    console.info(
+      `  ${item.releaseDate ?? item.badge}${late}  ${item.showSlug}  ` +
+        `${item.episodeNumber ? `${item.episodeNumber}. ` : ""}${item.title}`,
+    );
+  }
 }

@@ -1,12 +1,11 @@
 import { parseArgs } from "@std/cli";
 import { channelMetadata, getClientAndKey, playlistVideos } from "../client.ts";
 import type { Scan, Video } from "../storage.ts";
-import { upsertMerge } from "../common.ts";
 import { openVideoStorage } from "../storage.ts";
 import { openScanStorage } from "../storage.ts";
 import { getScanConfig } from "../config.ts";
 import { durationMs, isDue } from "../schedule.ts";
-import { videoDetails } from "../video.ts";
+import { observeVideo, videoDetails } from "../video.ts";
 import { scanChannelPlaylists } from "./playlists.ts";
 import { openChannelPlaylistStorage } from "../storage.ts";
 import { runMain } from "../credentials.ts";
@@ -196,7 +195,7 @@ export async function main() {
       removedIds.delete(record.videoId);
 
       if (record.publishedAt >= stopAt) {
-        upsertMerge(videos, record, (a, b) => a.videoId === b.videoId);
+        observeVideo(videos, record, scannedAt);
       } else {
         publicVideosExhaustive = false;
         break;
@@ -225,7 +224,7 @@ export async function main() {
         removedIds.delete(record.videoId);
 
         if (record.publishedAt >= stopAt) {
-          upsertMerge(videos, record, (a, b) => a.videoId === b.videoId);
+          observeVideo(videos, record, scannedAt);
         } else {
           membersVideosExhaustive = false;
           break;

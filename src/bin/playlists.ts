@@ -121,6 +121,36 @@ export function entryFrom(
   };
 }
 
+/** What YouTube lists in place of the title of a video it will not show. */
+const PLACEHOLDERS = new Set(["Private video", "Deleted video"]);
+
+/**
+ * An entry for a video that has gone private or been deleted, with what we
+ * knew of it put back. YouTube goes on listing one, under a placeholder title
+ * and description and with no owner or date, and taking that at face value
+ * erased the real ones on the day they became unobtainable. Its status is
+ * still what was observed.
+ */
+function remembering(
+  observed: ChannelPlaylistEntry,
+  stored: ChannelPlaylistEntry | undefined,
+): ChannelPlaylistEntry {
+  if (
+    !PLACEHOLDERS.has(observed.title ?? "") ||
+    !stored?.title || PLACEHOLDERS.has(stored.title)
+  ) {
+    return observed;
+  }
+  return {
+    ...observed,
+    videoPublishedAt: observed.videoPublishedAt ?? stored.videoPublishedAt,
+    ownerChannelId: observed.ownerChannelId ?? stored.ownerChannelId,
+    ownerChannelTitle: observed.ownerChannelTitle ?? stored.ownerChannelTitle,
+    title: stored.title,
+    description: stored.description,
+  };
+}
+
 /**
  * Merges freshly observed entries over the stored ones.
  *
@@ -140,7 +170,10 @@ export function mergeEntries(
   now: Date,
 ): Array<ChannelPlaylistEntry> {
   const living = new Set(observed.map((e) => e.videoId));
-  const ordered = [...observed].sort((a, b) => a.position - b.position);
+  const held = new Map(stored.map((e) => [e.videoId, e]));
+  const ordered = observed
+    .map((entry) => remembering(entry, held.get(entry.videoId)))
+    .sort((a, b) => a.position - b.position);
   const indexOf = new Map(ordered.map((entry, i) => [entry.videoId, i]));
 
   // Group the departed by the living entry they last followed; -1 means

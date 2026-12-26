@@ -1,15 +1,14 @@
 import { parseArgs } from "@std/cli";
 import { delay } from "@std/async";
-import { upsert } from "../common.ts";
 import { videosById } from "../client.ts";
-import { videoDetails } from "../video.ts";
+import { retitle, videoDetails } from "../video.ts";
 import {
   openChannelPlaylistStorage,
   openResolvedVideoStorage,
 } from "../storage.ts";
 import { getSeasonsCuration } from "../config.ts";
 import { openVideoStorage } from "../storage.ts";
-import type { ResolvedVideo, Video } from "../storage.ts";
+import type { Video } from "../storage.ts";
 import { DAY_MS, isDue } from "../schedule.ts";
 import { runMain } from "../credentials.ts";
 
@@ -241,20 +240,31 @@ export async function main() {
       // Only when the API served the video. A lookup that came back empty
       // says nothing about its duration or its restrictions, and merging the
       // empty details would erase what the last scan saw.
-      if (video) Object.assign(scanned, videoDetails(video));
+      if (video) {
+        retitle(scanned, video.snippet?.title ?? undefined, now);
+        Object.assign(scanned, videoDetails(video));
+      }
       return;
     }
-    upsert(resolved, {
-      ...videoDetails(video),
-      videoId,
-      channelId: video?.snippet?.channelId ?? undefined,
-      channelTitle: video?.snippet?.channelTitle ?? undefined,
-      title: video?.snippet?.title ?? undefined,
-      privacyStatus,
-      absence,
-      missing: video ? undefined : true,
-      resolvedAt: now,
-    } as ResolvedVideo, (a, b) => a.videoId === b.videoId);
+    let known = resolvedById.get(videoId);
+    if (!known) {
+      known = { videoId, resolvedAt: now };
+      resolved.push(known);
+      resolvedById.set(videoId, known);
+    }
+    known.resolvedAt = now;
+    known.privacyStatus = privacyStatus;
+    known.absence = absence;
+    known.missing = video ? undefined : true;
+    // The same rule as above. This used to replace the whole record with what
+    // the lookup returned, so the one that found a video gone also blanked
+    // the title, channel and length that earlier ones had learned.
+    if (video) {
+      retitle(known, video.snippet?.title ?? undefined, now);
+      Object.assign(known, videoDetails(video));
+      known.channelId = video.snippet?.channelId ?? undefined;
+      known.channelTitle = video.snippet?.channelTitle ?? undefined;
+    }
   };
 
   const toClassify: Array<string> = [];

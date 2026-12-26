@@ -15,7 +15,7 @@
 import type * as googleapis from "googleapis";
 
 import { mapOptional } from "./common.ts";
-import type { Video } from "./storage.ts";
+import type { FormerTitle, Video } from "./storage.ts";
 
 /**
  * The parts every caller asks for.
@@ -156,4 +156,47 @@ export function videoDetails(
 export function embedSizeOf(embedHtml: string | null | undefined) {
   const match = /width="(\d+)" height="(\d+)"/.exec(embedHtml ?? "");
   return match ? `${match[1]}x${match[2]}` : undefined;
+}
+
+/**
+ * Changes a record's title, keeping the one it replaces.
+ *
+ * A retitle is usually Dropout trying out a better hook for a clip, but an
+ * episode's free upload gets them too, and the old title is what links,
+ * comments and anybody's memory of the video still use.
+ */
+export function retitle(
+  record: { title?: string; formerTitles?: Array<FormerTitle> },
+  title: string | undefined,
+  now: Date,
+) {
+  if (!title || title === record.title) return;
+  if (record.title) {
+    record.formerTitles = [
+      ...(record.formerTitles ?? []),
+      { title: record.title, replacedBefore: now },
+    ];
+  }
+  record.title = title;
+}
+
+/**
+ * Records a video as a channel listing shows it: a new one with the date we
+ * first saw it, a known one merged over what is held.
+ *
+ * Merged rather than replaced because two commands own different fields of the
+ * same record: a scan writes what a listing shows, `resolve` what a direct
+ * lookup concluded, and replacing the record would let the first erase
+ * `resolvedAt`, `privacyStatus` and `absence`. A field `seen` sets to
+ * `undefined` is still merged, and so still cleared: that is how a restriction
+ * being lifted, or a members video going public, stops being recorded.
+ */
+export function observeVideo(videos: Array<Video>, seen: Video, now: Date) {
+  const known = videos.find((video) => video.videoId === seen.videoId);
+  if (!known) {
+    videos.push({ ...seen, firstSeen: now });
+    return;
+  }
+  retitle(known, seen.title, now);
+  Object.assign(known, seen);
 }

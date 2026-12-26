@@ -5,10 +5,11 @@ This project manages curated YouTube playlists for Dropout content (Dimension
 
 ## A proposal is awaiting approval
 
-`PROPOSAL.md` proposes reworking how a sync is run and recorded. **Do not act on
-it until the owner approves it**; until then, sync as described below. Its
-appendix lists the open questions and expectations that earlier syncs were
-carrying in chat, which is worth reading before a sync.
+`PROPOSAL.md` proposes reworking how a sync is run and recorded. Its capture
+items (D1 to D3) were approved and are done. **Do not act on the rest until the
+owner approves it**; until then, sync as described below. Its appendix lists the
+open questions and expectations that earlier syncs were carrying in chat, which
+is worth reading before a sync.
 
 One thing not to repeat meanwhile: **This Week on Dropout is curated from the
 vertical, under-a-minute Shorts the @dropout channel posts on Mondays.** Five
@@ -35,9 +36,11 @@ loudly and is safe to resume the next day. `deno task scan-dropout` updates
 `data/dropout.yaml` and `data/dropout-collections.yaml` from watch.dropout.tv;
 it needs no credentials but waits 12 seconds between requests, so its runtime is
 simply the budget times twelve seconds — about thirteen minutes at the
-configured default, and `--budget=N` for a bulk backfill. Commit the data
-changes on their own before curating, so that a scraping result is never
-entangled with an editorial decision.
+configured default, and `--budget=N` for a bulk backfill. It then reads the
+pages of about a dozen active shows, another three minutes, and ends by listing
+the episodes Dropout has announced but not released: what to expect next, with
+titles and dates. Commit the data changes on their own before curating, so that
+a scraping result is never entangled with an editorial decision.
 
 **Then curate, which is the part that needs a person.** List the videos that no
 curation entry accounts for:
@@ -200,9 +203,10 @@ produced two false findings in the first pass of this sweep.
 A private video is in no uploads feed, so no scan sees it, and `videos.list`
 will not serve it, so `resolve` cannot either. A playlist listing is the only
 place one exists for us -- `addedAt`, `position` and the placeholder title are
-all that survive, and 346 entries are in that state. Dropout's
-`Lonely and Horny` playlist is five of them and is the show's only trace
-anywhere.
+all that survive, and about 350 entries are in that state. (One that goes
+private after a scan has seen its title keeps it; these never were seen.)
+Dropout's `Lonely and Horny` playlist is five of them and is the show's only
+trace anywhere.
 
 Where the playlist is a show's free run, the release cadence names them. Dropout
 dropped Um, Actually's free version on the Saturday after each Friday members
@@ -225,12 +229,12 @@ apart, which no weekly run explains.
 
 ## Tests
 
-`deno task test` runs `test.ts`: 47 cases covering the sitemap and episode-page
-parsers, title normalisation, the playlist diff, storage flushing on an aborted
-run, the channel-playlist merge, the scan and resolve cadences, the video-record
-reader, the credentials advice, the release-date ranking, `aggregate`'s
-watchable and description rules, singular counts, and the filing and order
-checks. They take under a second.
+`deno task test` runs `test.ts`, covering the sitemap and episode-page parsers,
+title normalisation, the playlist diff, storage flushing on an aborted run, the
+channel-playlist merge, announced episodes, the scan and resolve cadences, the
+video-record reader, the credentials advice, the release-date ranking,
+`aggregate`'s watchable and description rules, singular counts, and the filing
+and order checks. They take under a second.
 
 `deno task check` runs it, along with the type check, the linter and the
 formatter, and the GitHub Action runs `deno task check` and nothing else. One
@@ -254,6 +258,7 @@ data/scans.yaml                # Scan sessions: what each run covered
 data/playlists.yaml            # Generated; don't edit directly
 data/dropout.yaml              # Scraped watch.dropout.tv episodes
 data/dropout-collections.yaml  # Scraped watch.dropout.tv shows/collections
+data/dropout-upcoming.yaml     # Episodes announced there before release
 data/resolved-videos.yaml      # Videos looked up by id, off channels we scan
 data/channel-playlists.yaml    # Scraped playlists of the channels we scan
 dates.md                       # Findings on where episode dates come from
@@ -511,6 +516,12 @@ fetched `contentDetails` and threw away the region restrictions in it.
 
 Beyond the obvious `title`, `duration`, `publishedAt` and `uploadedAt`:
 
+- `firstSeen` — when a scan of ours first listed it. Recorded from 2026-12-26,
+  so an absent one means the video was already on record by then.
+- `formerTitles` — titles it had before the present one, each with the scan that
+  found it replaced. 58 from before this field existed were recovered from git
+  history back to March 2024.
+
 - `regionsAllowed` / `regionsBlocked` — where it can be watched. Two videos are
   blocked in all 249 regions, which is a state worth naming: **listed, served in
   full, and watchable by nobody**. It is the mirror of unlisted, and nothing in
@@ -548,10 +559,12 @@ on every video, so storing them would rewrite the whole file on every scan and
 leave the commit history unreadable. Quota is charged per call and not per part,
 so the restraint is about the diff, not the budget.
 
-**The scan merges rather than replaces.** `upsert` swapped the whole record, so
-a scan re-seeing a video erased `resolvedAt`, `privacyStatus` and `absence`,
-which only `resolve` writes. `upsertMerge` leaves fields the update does not
-mention alone.
+**Nothing already known is overwritten by an empty answer.** `observeVideo`
+merges a scan's sighting over the record, because replacing it erased
+`resolvedAt`, `privacyStatus` and `absence`, which only `resolve` writes.
+`resolve` leaves the title, channel and length alone when the API serves
+nothing, and a playlist entry for a video gone private keeps its real title
+under YouTube's "Private video". Both of those used to forget.
 
 ### Excerpts are never curated
 
@@ -642,7 +655,8 @@ invisible to `scan`; videos owned by other channels, which is what a
 collaboration looks like, and which nothing on the video or channel resource
 reports at all; and private videos, where the id, the position and the date it
 was added are all that can ever be obtained, the title and description being
-fixed placeholders.
+fixed placeholders. An entry whose real title a scan saw first keeps it, with
+`privacyStatus: private` saying what became of it.
 
 Removal is tracked at the playlist level and is not deletion. A departed entry
 is kept, marked with when it went, and left where it was, anchored behind
@@ -802,6 +816,25 @@ carries the same display name, so `[shows]` in `config/dropout.toml` holds only
 the exceptions — a show whose name differs from its collection's, or one with no
 collection of its own. When a title match is ambiguous, link the entry
 explicitly with `dropout: <episode-slug>`.
+
+## Announced episodes
+
+Since December 2026 a show's page lists its next episodes before release, with
+title, synopsis and a "Coming Jan 7" badge. The sitemap does not list them.
+`scan-dropout` reads the newest season page of every show that released
+something in the last 90 days, that the sitemap has only just begun to list, or
+that it names a season of that we hold nothing from (`src/upcoming.ts`), and
+keeps what it finds in `data/dropout-upcoming.yaml`.
+
+Records there are permanent. A reworded synopsis or a moved date leaves the old
+one in `former`; `releasedBefore` says it came out, and `withdrawnBefore` that
+it left the page without doing so. They are matched on Dropout's numeric item
+id, since a slug can change with the title. The year in `releaseDate` is
+inferred, the badge giving none.
+
+They are not curation: add the episode when its video exists. **The page shows
+24 items at a time and the newest come last**, so the scan follows "Show More";
+reading only the first page misses the next episode of any long season.
 
 ## Git Conventions
 

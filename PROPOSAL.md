@@ -1,7 +1,8 @@
 # Proposal: a sync anyone can pick up, and an archive worth keeping
 
-**Status: awaiting the owner's approval. Nothing below has been done.** Until it
-is approved, syncing continues exactly as `CLAUDE.md` describes.
+**Status: D1, D2 and D3 were approved and done on 2026-12-26. Everything else
+awaits the owner's approval.** Until then, syncing continues exactly as
+`CLAUDE.md` describes.
 
 Written 2026-12-26, after about twenty syncs run from one long session, a
 re-read of the whole repository, and the owner's request to reconsider the
@@ -38,7 +39,7 @@ Deno.
 Each can be answered in a line. My recommendation is in brackets.
 
 1. Approve A, B and C as a block? [yes]
-2. Which of D1 to D7? [D1 to D5 yes; D6 is your call; D7 only if you say so]
+2. Which of D4 to D7? [D4 and D5 yes; D6 is your call; D7 only if you say so]
 3. Rust before B, or after? [after: see E]
 4. May the YouTube login's refresh token live in the environment's variables,
    beside the API key and client secret that are already there? [yes]
@@ -250,25 +251,29 @@ made in this session, and enter the appendix below as its `watching` and
 
 Each is small, additive and independent.
 
-- **D1. `firstSeen` on video records.** When our scan first observed a video,
-  which `publishedAt` does not say. Written on new records only, so the 23,437
-  existing ones are untouched and an absent field means "before this began".
-- **D2. Former titles.** A retitle overwrites the stored title and survives only
-  in git history, which a shallow clone does not have. When a scan sees a
-  different title, keep the old one with the date it was last seen. One title
-  change appeared in the last 17 days of scans, so the churn is negligible.
-- **D3. Upcoming episodes.** You pointed out that show pages now describe
-  episodes before release. Confirmed today: Very Important People's season 4
-  page lists episode 3, "The Specter of the Studio", as "Coming Jan 7", with its
-  synopsis and item id. The sitemap does not list it yet. Re-reading the current
-  season page of each recently active show is about ten requests, two minutes at
-  the 12-second delay. It gives the inbox what to expect, preserves each
-  synopsis as first published, and restores which collection holds what, which
-  the sitemap stopped saying on 2026-12-24.
-- **D4. Clip to episode.** 114 of the 144 Shorts posted to Dropout's show
-  channels since 2026-11-18 link the Dropout page of the episode they were cut
-  from, and all 114 links resolve to a page we hold. Recording that link on the
-  skip line costs nothing and yields every clip Dropout cut from each episode.
+- **D1. `firstSeen` on video records. Done.** When our scan first observed a
+  video, which `publishedAt` does not say. Written on new records only, so the
+  23,437 existing ones are untouched and an absent field means "before this
+  began".
+- **D2. Former titles. Done**, with 58 recovered from git history. A retitle
+  overwrites the stored title and survives only in git history, which a shallow
+  clone does not have. When a scan sees a different title, keep the old one with
+  the date it was last seen. One title change appeared in the last 17 days of
+  scans, so the churn is negligible.
+- **D3. Upcoming episodes. Done**, in `data/dropout-upcoming.yaml`. You pointed
+  out that show pages now describe episodes before release. Confirmed today:
+  Very Important People's season 4 page lists episode 3, "The Specter of the
+  Studio", as "Coming Jan 7", with its synopsis and item id. The sitemap does
+  not list it yet. Re-reading the current season page of each recently active
+  show is about ten requests, two minutes at the 12-second delay. It gives the
+  inbox what to expect, preserves each synopsis as first published, and restores
+  which collection holds what, which the sitemap stopped saying on 2026-12-24.
+- **D4. Clip to episode.** Nothing is being lost here: the link is in the
+  description, which is stored. This is about making it easy to use. 114 of the
+  144 Shorts posted to Dropout's show channels since 2026-11-18 link the Dropout
+  page of the episode they were cut from, and all 114 links resolve to a page we
+  hold. Recording that link on the skip line costs nothing and yields every clip
+  Dropout cut from each episode.
 - **D5. A catalogue a person can read.** `aggregate` also writes Markdown under
   `catalogue/`, which GitHub renders with no hosting:
   - an index of every show with its seasons, counts, our playlist and Dropout's

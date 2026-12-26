@@ -10961,13 +10961,14 @@ videos:
 ---
 
 # Dropout talking about Dropout: what belongs to the service rather than to any
-# show. Price changes, anniversaries, tours, new features, messages. No
+# show. Price changes, anniversaries, tours, new features, merch, messages. No
 # `season:` key, for the same reason as This Week on Dropout, and published in
 # one playlist with it, by date.
 #
 # An announcement that does belong to a show is filed there and repeated here,
-# the way a Game Changer crossover is in both shows' docs. Merch promos are
-# advertisements and are left out.
+# the way a Game Changer crossover is in both shows' docs. Merch promos count,
+# from the shows' own channels too, and so do clips whose description sells
+# merch. Those clips are not all added yet.
 show: Dropout
 videos:
   # Also filed under Um, Actually season 4.
@@ -10986,9 +10987,17 @@ videos:
   - special: Dropout's 5th Anniversary (and What's Coming Next)
     public: bvX3oinPTCg
     published: 2023-09-26
+  - special: Dropout Store Holiday Merch Drop 2023
+    public: HFyzX_-0EJg
+    public copy: 1HGDvcKw5SI
+    public short: 5wgFhIlSXk4
+    published: 2023-11-17
   - special: What's Coming To Dropout.tv In 2024
     public: ZVbkHX-P9Rk
     published: 2023-12-20
+  - special: Why plush Gilear isn't texting you back
+    public: TGZ80-IxCm4
+    published: 2024-01-30
   # The sixth anniversary's: a trailer for the whole service.
   - special: What's On Dropout? (We're Glad You Asked!)
     public: duPATnOqzgI
@@ -11009,19 +11018,35 @@ videos:
     dropout: dropout-improv-summer-2025-tour-trailer
     public: L__PLWjvgQI
     published: 2025-04-21
+  - special: '"Do Not Feed Me Aioli No Matter What I Say" T-Shirt'
+    public: PGTHjAkh0BM
+    published: 2025-08-22
   # The seventh anniversary's, made of fans' TikToks.
   - special: thank you :D
     public: 2IAPeSbFq_M
     published: 2025-09-26
+  - special: "Dropout Store Pin of the Month: Spencer!"
+    public: wVykG58lFKU
+    published: 2025-10-03
   # The Superfan tier.
   - special: Dropout Is Going To Charge You More (if you want)
     public: HSdF2qVdwrU
     public short: vp9W-UZ1bYo
     published: 2025-10-21
+  - special: Dropout Store Winter Merch Drop 2025
+    public: gGj3tNnJuYg
+    published: 2025-11-14
+  # Game Changer seasons 1 and 2 on Blu-ray, Dropout's first release on disc.
+  - special: Sam Reich's Major Announcement
+    public: 814_E3q2wv4
+    published: 2026-02-06
   - special: Introducing Dropout 24/7
     public: QmFu1RYyfJQ
     public short: Zi0_QfphgEk
     published: 2026-02-17
+  - special: New Very Important People Merch Announcement
+    public: Z7UVgfSKgHE
+    published: 2026-03-27
   # Also filed under Game Changer season 8.
   - special: "Game Changer: Home Edition Kickstarter Announcement"
     public: "-D5sxZnD5mo"
@@ -11032,6 +11057,9 @@ videos:
   - special: Dropout Wants You To Share Your Password
     public: FNhUVT0yqHs
     published: 2026-06-23
+  - special: Sam Got a Game Changer Package from Dropout
+    public: UgZs7SVtf3k
+    published: 2026-06-26
   # Also filed under The Don Hertzfeldt Collection.
   - special: How Dropout Got the Don Hertzfeldt Collection
     public: c3_2MQliYHc
@@ -11040,6 +11068,18 @@ videos:
   - special: The Best Indie Comedy of the 2020s Is Now On Dropout*
     public: 37Cpyyzf2MM
     published: 2026-09-29
+  - special: The Dropout 2026 Merch Winter Collection Is Out Now!
+    public: a8R4Q7SUJb4
+    published: 2026-11-06
+  - special: The Dimension 20 Winter Merch Collection
+    public: NtWrNQa4N8Y
+    published: 2026-11-22
+  - special: Dropout 2026 Merch Collection For Spencer From Important People
+    public: I4IQuh-QNUQ
+    published: 2026-11-26
+  - special: Dropout 2026 Sleepwear Merch Collection
+    public: C0xQPqq26t0
+    published: 2026-12-04
   - trailer: Dropout Improv Spring 2027 Tour Trailer
     public: dAodMQmEWBg
     published: 2026-12-08
@@ -11051,6 +11091,12 @@ videos:
     public: FjmzFnl9im4
     public short: DUoCXIOeVyg
     published: 2026-12-15
+  - special: Dropout 2026 Loungewear Merch Collection
+    public: luJURE6rSLE
+    published: 2026-12-15
+  - special: Dropout 2026 T-Shirt Merch Collection
+    public: "-mJZP7GoBi0"
+    published: 2026-12-23
 
 ---
 show: MP3

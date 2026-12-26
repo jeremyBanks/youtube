@@ -285,11 +285,10 @@ Each is small, additive and independent.
     since removed, and shows such as Lonely and Horny that survive only as
     entries, each with its last known title and dates.
 - **D6. A home for channel-level announcements. Done**, as the owner preferred:
-  the This Week on Dropout playlist became "Dropout Announcements (This Week on
-  Dropout and More)". It also takes a new season-less `show: Dropout` document
-  holding price changes, anniversaries, tours and the like, along with
-  announcements such as the return to the Dome that stay filed under their own
-  shows too.
+  the This Week on Dropout playlist became "Dropout Announcements". It also
+  takes a new season-less `show: Dropout` document holding price changes,
+  anniversaries, tours and the like, along with announcements such as the return
+  to the Dome that stay filed under their own shows too.
 - **D7. Copies outside GitHub. Declined.** Do not submit the repository to any
   public archive.
 

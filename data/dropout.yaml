@@ -14206,6 +14206,26 @@ scrapedAt:     2026-08-31T20:01:01.848Z
 
 ---
 
+slug:          change-your-expectations
+collection:    smartypants-season-3
+collections:
+- smartypants-season-3
+lastmod:       2026-12-26T00:00:00.000Z
+title:         Change Your Expectations
+seasonNumber:  3
+episodeNumber: 15
+releaseDate:   '2026-12-25'
+url:           'https://watch.dropout.tv/smartypants/season:3/videos/change-your-expectations'
+showTitle:     Smartypants
+showSlug:      smartypants
+description:   Bente explains Danish happiness. Jamie examines cartoon mascots. Brian gives lessons on hustling.
+itemId:        4334330
+collectionId:  1498226
+firstSeen:     2026-12-26T04:12:04.391Z
+scrapedAt:     2026-12-26T04:12:29.934Z
+
+---
+
 slug:          changercon
 collection:    game-changer-season-3
 collections:
@@ -39793,6 +39813,26 @@ upNextIds:
 - 3145531
 firstSeen:     2026-08-31T02:48:00.050Z
 scrapedAt:     2026-08-31T12:35:37.400Z
+
+---
+
+slug:          last-looks-purple-and-the-green
+collection:    very-important-people-season-4
+collections:
+- very-important-people-season-4
+lastmod:       2026-12-25T00:00:00.000Z
+title:         'Last Looks: Purple and the Green'
+seasonNumber:  4
+episodeNumber: 4
+releaseDate:   '2026-12-25'
+url:           'https://watch.dropout.tv/very-important-people/season:4/videos/last-looks-purple-and-the-green'
+showTitle:     Very Important People
+showSlug:      very-important-people
+description:   'See behind the scenes with BFF''s Jeremy Culhane and Angela Giarratana, the season''s only duo!'
+itemId:        4327183
+collectionId:  1523681
+firstSeen:     2026-12-26T04:12:04.391Z
+scrapedAt:     2026-12-26T04:12:42.157Z
 
 ---
 

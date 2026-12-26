@@ -3,6 +3,18 @@
 This project manages curated YouTube playlists for Dropout content (Dimension
 20, Game Changer, Um Actually, etc.).
 
+## A proposal is awaiting approval
+
+`PROPOSAL.md` proposes reworking how a sync is run and recorded. **Do not act on
+it until the owner approves it**; until then, sync as described below. Its
+appendix lists the open questions and expectations that earlier syncs were
+carrying in chat, which is worth reading before a sync.
+
+One thing not to repeat meanwhile: **This Week on Dropout is curated from the
+vertical, under-a-minute Shorts the @dropout channel posts on Mondays.** Five
+weeks of it were skipped by syncs that filtered out short vertical uploads
+before reading their titles.
+
 ## When the user asks to "update"
 
 If the user says update, refresh, sync, synchronize, catch up, or anything else

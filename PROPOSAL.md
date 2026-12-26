@@ -380,19 +380,20 @@ This is the seed for B4.
 
 **Deferred**
 
-- MP3 Shorts that may be original footage: `szvQUKoI4Lw`, `5tTZf98apS4`,
-  `3m77I9kDNSg` (sing and duet), `67s4_axgx7A` (acoustic version), and from the
-  2026-11-30 review `zzfSbdkQRzA`, `_inBW4AVtvw`, `1yNIHpDMn4E`, `qx0s4DpIpBk`,
-  `Bb5lcgTYXaw`, `kKMkFIOyA7U`, `YUQZTXwn2RY`.
+- MP3 Shorts that may be original footage, from the 2026-11-30 review:
+  `1yNIHpDMn4E`, `qx0s4DpIpBk`, `Bb5lcgTYXaw`, `kKMkFIOyA7U`, `YUQZTXwn2RY`.
+- Cast and guest videos made for the show channels, in no episode and on no
+  Dropout page. Whether these are extras of their shows is a question for the
+  owner. Um, Actually's guest questions: `PvzGMpRkAnI`, `ZJkY7-SGMoE`,
+  `8jgyxmAkOMI`, `wC9ek_rYEBs`, `tMc32izDvW8`, `INKz5SwYEjw`, `GpOznbPpXXY`,
+  `qJMgkOm8S0Q`, `Cayz8RjF5qI`. Pass the phone: `YMXJcha9CkE`, `hpjMhvjwoik`. A
+  street photographer: `Iuv_a1AemOc`.
 - Very Important People "How We Made…" Shorts: `gmtzIA4qPgI`, `hm1iCrPgeo4`,
   `w45KUbM-wN0`, `Z1JhcK1CbWM`. The first two send viewers to Linda Elizabeth
   Marie Braintree's Last Looks for the rest of the makeover. The other two cover
   Ben Schwartz's costume and Vic's new look, which are the two things Dropout's
   synopsis for Johnny Cupid's Last Looks promises. That points to clips, but
   nobody has compared the footage.
-- Three Sam Reich Shorts that look made for the channel and may belong with the
-  announcements: `Gn8csLnVWSg` (Corrections), `snid8gf_M1E` (Dropout Math) and
-  `p66-tE23b_E` (Horizontal Videos), all December 2025.
 - "Every Time Vic Michaelis Breaks in Very Important People (Seasons 1-3)",
   `4lnnyhI9nrU`, a 16-minute official compilation left out as an excerpt.
 - Fatal Decision: four private 2016 uploads still unplaced, listed in the

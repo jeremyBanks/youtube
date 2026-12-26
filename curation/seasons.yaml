@@ -7512,6 +7512,7 @@ videos:
   - trailer: Um, Actually Season 11 Trailer
     dropout: um-actually-season-11-trailer
     public: JWXQSmB3Rso
+    public short: WhaLZjliwSk
     published: 2026-01-06
   # A tour of the set, filmed for the Short and in no episode.
   - bts: Brian David Gilbert's Um, Actually Set Tour
@@ -11036,14 +11037,35 @@ videos:
   - special: Dropout Store Winter Merch Drop 2025
     public: gGj3tNnJuYg
     published: 2025-11-14
+  # Three Sundays of Sam Reich skits, made for the channel.
+  - special: Corrections (with Sam Reich)
+    public: Gn8csLnVWSg
+    published: 2025-12-07
+  - special: Dropout Math (with Sam Reich)
+    public: snid8gf_M1E
+    published: 2025-12-14
+  - special: Horizontal Videos (with Sam Reich)
+    public: p66-tE23b_E
+    published: 2025-12-21
   # Game Changer seasons 1 and 2 on Blu-ray, Dropout's first release on disc.
   - special: Sam Reich's Major Announcement
     public: 814_E3q2wv4
     published: 2026-02-06
+  # From Sam Reich's livestreams for Superfan members, which we do not carry.
+  - special: Sam Reich Spoils Future Dimension 20 Seasons
+    public: h4ztCOXhr8E
+    published: 2026-02-08
   - special: Introducing Dropout 24/7
     public: QmFu1RYyfJQ
     public short: Zi0_QfphgEk
     published: 2026-02-17
+  - special: How Many Game Samers Are in Game Changer Season 8?
+    public: sTWVULquUHw
+    published: 2026-02-17
+  # For the marathon that opened Dropout 24/7.
+  - special: Want To Watch Every Episode of Dimension 20?
+    public: g2xR0RI2yb0
+    published: 2026-02-18
   - special: New Very Important People Merch Announcement
     public: Z7UVgfSKgHE
     published: 2026-03-27
@@ -11051,6 +11073,12 @@ videos:
   - special: "Game Changer: Home Edition Kickstarter Announcement"
     public: "-D5sxZnD5mo"
     published: 2026-05-05
+  - special: "How To Play Game Changer: Home Edition"
+    public: wcVJPw9WEaw
+    published: 2026-05-06
+  - special: "Dropout and SMOSH Play Game Changer: Home Edition!"
+    public: X6hdXPIaKnw
+    published: 2026-05-10
   - special: Sam Reich Is Going Live Tomorrow For 6 Hours
     public: mdxWYfF8Dio
     published: 2026-06-04
@@ -11060,6 +11088,13 @@ videos:
   - special: Sam Got a Game Changer Package from Dropout
     public: UgZs7SVtf3k
     published: 2026-06-26
+  # Two more skits for the Game Changer season 8 collection.
+  - special: I've Been Here the Whole Time
+    public: KUeoTMY2aPY
+    published: 2026-06-27
+  - special: How Did Sam Do This Magic Trick
+    public: WVl8hx25iLQ
+    published: 2026-06-28
   # A skit made to sell the Game Changer season 8 collection.
   - special: Sam Reich Talks To Sam Reich
     public: jVUeqAF6Dkc
@@ -11123,6 +11158,9 @@ videos:
   - bts: Zach Reino and Jess McKenna Talk MP3
     public: 9e6kZHJaOeo
     published: 2026-10-29
+  - bts: 3 Reasons To Watch Dropout's New Show
+    public: zzfSbdkQRzA
+    published: 2026-10-30
   - episode: 101. Mid-Size Courtside Beverages
     dropout: mid-size-courtside-beverages
     members: 8TFLO-lkLbk
@@ -11131,17 +11169,32 @@ videos:
   - bts: Beverage Girlie Dance Practice
     public: j07gH4tTFwI
     published: 2026-11-10
+  - bts: Will Jeremy Make This Shot
+    public: _inBW4AVtvw
+    published: 2026-11-15
   - episode: 102. Fluent AS the Ocean
     dropout: fluent-as-the-ocean
     members: ZkpK-Ap2mAg
     published: 2026-11-18
+  - bts: Fluent in Your Love Language Dance Practice
+    public: zP0Pbsh4X-4
+    published: 2026-11-23
+  - bts: Sing Fluent in Your Love Language with Us
+    public: szvQUKoI4Lw
+    published: 2026-11-27
   - episode: 103. I Deducted The Real Chicken
     dropout: i-deducted-the-real-chicken
     members: 3pgc5Laoc5k
     published: 2026-12-02
-  - bts: Fluent in Your Love Language Dance Practice
-    public: zP0Pbsh4X-4
-    published: 2026-11-23
+  - bts: Sing I Don't Know the Real You with Us
+    public: 5tTZf98apS4
+    published: 2026-12-10
+  - bts: I Deducted That (Acoustic Version)
+    public: 67s4_axgx7A
+    published: 2026-12-18
+  - bts: Duet I Don't Know the Real You with Us
+    public: 3m77I9kDNSg
+    published: 2026-12-19
 ---
 
 # The original CollegeHumor sketches, 2014-2016, before the Quarantine Edition.

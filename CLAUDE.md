@@ -596,6 +596,22 @@ A Short is judged by what it holds, not by its shape or length:
   how Dungeons and Drag Queens was curated by hand, and it is the model.
 - A cut-down of a longer video, or a moment out of an episode, is an excerpt.
 
+**Lean towards original when the evidence is thin.** In December 2026 the owner
+watched eight Shorts that had been held back as possible clips, and all eight
+were original: skits by Sam Reich, promos starring the talking plushies. A skit
+made to sell something, or only to be posted, counts as much as any other.
+
+The best evidence is the description. Most show channels link the episode a clip
+came from, so on a channel that does that, **a Short with no episode link was
+probably made for the channel**. In a channel-month where most link one, the few
+that do not are worth reading. It says nothing on `dimension20show`, `mp3show`
+or `toonoutanimation`, which rarely link anything. A title that asks the viewer
+to do something ("sing with us", "pass the phone") says the same.
+
+Two things look original and are not: a run of "how did we make" Shorts in the
+days after a making-of went up on Dropout, which are cut from it, and a store
+link under a moment from an episode.
+
 `aggregate` checks the filing on every run and prints what it finds as `filing:`
 lines (`src/filing.ts`): a `members` id that is a free upload, a `public` or
 `public copy` that is members-only, a `public short` that is not vertical or

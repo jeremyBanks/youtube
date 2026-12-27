@@ -382,12 +382,6 @@ This is the seed for B4.
 
 - MP3 Shorts that may be original footage, from the 2026-11-30 review:
   `1yNIHpDMn4E`, `qx0s4DpIpBk`, `Bb5lcgTYXaw`, `kKMkFIOyA7U`, `YUQZTXwn2RY`.
-- Cast and guest videos made for the show channels, in no episode and on no
-  Dropout page. Whether these are extras of their shows is a question for the
-  owner. Um, Actually's guest questions: `PvzGMpRkAnI`, `ZJkY7-SGMoE`,
-  `8jgyxmAkOMI`, `wC9ek_rYEBs`, `tMc32izDvW8`, `INKz5SwYEjw`, `GpOznbPpXXY`,
-  `qJMgkOm8S0Q`, `Cayz8RjF5qI`. Pass the phone: `YMXJcha9CkE`, `hpjMhvjwoik`. A
-  street photographer: `Iuv_a1AemOc`.
 - Very Important People "How We Made…" Shorts: `gmtzIA4qPgI`, `hm1iCrPgeo4`,
   `w45KUbM-wN0`, `Z1JhcK1CbWM`. The first two send viewers to Linda Elizabeth
   Marie Braintree's Last Looks for the rest of the makeover. The other two cover

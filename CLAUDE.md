@@ -606,7 +606,12 @@ came from, so on a channel that does that, **a Short with no episode link was
 probably made for the channel**. In a channel-month where most link one, the few
 that do not are worth reading. It says nothing on `dimension20show`, `mp3show`
 or `toonoutanimation`, which rarely link anything. A title that asks the viewer
-to do something ("sing with us", "pass the phone") says the same.
+to do something ("sing with us") says the same.
+
+Short cast and guest videos filmed for a show's channel are extras of the season
+they were posted in: Um, Actually guests naming a top four, "Pass The Phone", a
+day in the life. A performer answering questions in character on Very Important
+People is not one, nor is anybody reacting to their makeover; both are clips.
 
 Two things look original and are not: a run of "how did we make" Shorts in the
 days after a making-of went up on Dropout, which are cut from it, and a store

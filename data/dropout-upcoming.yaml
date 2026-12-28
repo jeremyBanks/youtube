@@ -4,10 +4,17 @@ showSlug:      make-some-noise
 seasonNumber:  5
 episodeNumber: 7
 title:         'Josh, Ben, and Gil Are In Their Big Ol'' Bag'
-description:   'Josh, Ben, and Gil make noises and faces and one of them wins.'
+description:   |-
+  Josh, Ben, and Gil make noises and faces and one of them wins.
+  Content Warning:
+
+  Comedic Reference to the Terminal Illness of a Child [30:48-32:17]
 releaseDate:   '2026-12-28'
 badge:         Coming Dec 28
 duration:      2141
+former:
+- description: 'Josh, Ben, and Gil make noises and faces and one of them wins.'
+  replacedBefore: 2026-12-28T21:30:31.895Z
 firstSeen:     2026-12-26T05:33:25.800Z
 
 ---

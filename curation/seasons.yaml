@@ -1553,6 +1553,7 @@ videos:
     published: 2022-03-17
   - episode: 11. Flee From Fantanimalland
     dropout: flee-from-fantanimalland
+    public: FbkMMThp87E
     members: zzXwoZz-s58
     published: 2022-03-23
   - bts: Randomness Lets Something Amazing Happen
@@ -7463,6 +7464,10 @@ videos:
     dropout: jank-dank-and-zank
     members: SVcGWeaxcx4
     published: 2026-12-14
+  - episode: 507. Josh, Ben, and Gil Are In Their Big Ol' Bag
+    dropout: josh-ben-and-gil-are-in-their-big-ol-bag
+    members: ui5a5gF1k08
+    published: 2026-12-28
 
 ---
 
@@ -11025,6 +11030,9 @@ videos:
   - episode: "2026-12-21. Jeremy & Angela On Very Important People & Brian David Gilbert On Smartypants S3 Finale!"
     public: zJ8TN4Yfk0M
     published: 2026-12-21
+  - episode: "2026-12-28. Ben Schwartz On Make Some Noise & Smartyshorts Season 1 Finale!"
+    public: LO3c8avhXeI
+    published: 2026-12-28
 ---
 
 # Dropout talking about Dropout: what belongs to the service rather than to any

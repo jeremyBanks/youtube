@@ -387,7 +387,8 @@ This is the seed for B4.
   Marie Braintree's Last Looks for the rest of the makeover. The other two cover
   Ben Schwartz's costume and Vic's new look, which are the two things Dropout's
   synopsis for Johnny Cupid's Last Looks promises. That points to clips, but
-  nobody has compared the footage.
+  nobody has compared the footage. A fifth, `CjBztwym_HA` (2026-12-30), says
+  outright that it is from Last Looks.
 - "Every Time Vic Michaelis Breaks in Very Important People (Seasons 1-3)",
   `4lnnyhI9nrU`, a 16-minute official compilation left out as an excerpt.
 - Fatal Decision: four private 2016 uploads still unplaced, listed in the
